@@ -38,13 +38,16 @@
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.9",
     "globals": "^15.9.0",
-    "postcss": "^8.5.6",
-    "react-email": "4.0.16",
+    "postcss": "^8.5.32",
+    "react-email": "^4.0.16",
     "react-router-dom": "^7.6.2",
     "rollup": "^4.63.1",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.0.1",
     "vite": "^8.3.5"
+  },
+  "overrides": {
+    "postcss": "^8.5.32"
   },
   "main": "eslint.config.js",
   "keywords": [],
