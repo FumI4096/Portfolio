@@ -11,12 +11,12 @@ export interface ExperienceProps {
 export const experiences: ExperienceProps[] = [
     {
         "date": "September 2026 - Present",
-        "role": "Web Developer",
+        "role": "Full-Stack Developer (Programmer)",
         "positionType": "Contract",
         "title": "",
         "client": "University of the Philippines - Los Baños (UPLB) - Digital Innovative Center (DIC)",
-        "orderedList": ["Familiarizing with the ecosystem of the UPLB DIC, including their existing systems, workflows, and technologies", "Collaborating with senior developers to understand project requirements and contribute to ongoing projects", "Participating in code reviews, knowledge-sharing sessions to enhance skills and stay updated with best practices"],
-        "stackTags": ["Laravel", "Filament", "PostgreSQL", "MySQL", "Kafka", "Git", "Docker"]
+        "orderedList": ["Created a kafka payload builder package for laravel exclusive for centralized message handling for UPLB's Centralized Logging System", "Contributed to the development of multiple file imports for SalaryDocs and Timekeeper System of UPLB through RustFS", "Developing a management information system, CFNR Legacy, for College of Forestry and Natural Resources (CFNR), featuring document management, kafka filtering retrievals from personnels, appointments, and units, and raw submission approval-path module for contributors and committees.", "Included a faculty service record (FSR) module in CFNR Legacy, indicating unit computation among workloads comprising of published researches, course workload, and other contributions."],
+        "stackTags": ["Laravel", "Filament", "PostgreSQL", "MySQL", "Kafka", "Git", "Docker", "RustFS"]
     },
     {
         "date": "August 2026 - September 2026",
