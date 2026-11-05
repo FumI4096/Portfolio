@@ -15,8 +15,8 @@ export const experiences: ExperienceProps[] = [
         "positionType": "Contract",
         "title": "",
         "client": "University of the Philippines - Los Baños (UPLB) - Digital Innovative Center (DIC)",
-        "orderedList": ["Created a kafka payload builder package for laravel exclusive for centralized message handling for UPLB's Centralized Logging System", "Contributed to the development of multiple file imports for SalaryDocs and Timekeeper System of UPLB through RustFS", "Developing a management information system, CFNR Legacy, for College of Forestry and Natural Resources (CFNR), featuring document management, kafka filtering retrievals from personnels, appointments, and units, and raw submission approval-path module for contributors and committees.", "Included a faculty service record (FSR) module in CFNR Legacy, indicating unit computation among workloads comprising of published researches, course workload, and other contributions."],
-        "stackTags": ["Laravel", "Filament", "PostgreSQL", "MySQL", "Kafka", "Git", "Docker", "RustFS"]
+        "orderedList": ["Created a kafka payload builder package, exclusive for centralized message handling for UPLB's Centralized Logging System", "Contributed to the development of multiple file imports for SalaryDocs, a system of UPLB, through RustFS", "Developed a management information system, CFNR Legacy, for College of Forestry and Natural Resources (CFNR), featuring document management, kafka filtering retrievals from personnels, appointments, and units, and raw submission approval-path module for contributors and committees.", "Included a faculty service record (FSR) module in CFNR Legacy, indicating unit computation among workloads comprising of published researches, course workload, and other contributions."],
+        "stackTags": ["Laravel", "Filament", "PostgreSQL", "MySQL", "Kafka", "Git", "Docker", "RustFS, SMTP"]
     },
     {
         "date": "August 2026 - September 2026",
