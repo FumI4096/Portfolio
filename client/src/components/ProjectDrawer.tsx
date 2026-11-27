@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Lock, X } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Lock, Terminal, X } from 'lucide-react';
 import { ProjectProps } from '../assets/constants/projects';
 import { EDITORIAL_EASE } from './MotionPrimitives';
 import ProjectVisual from './ProjectVisual';
@@ -12,6 +12,17 @@ interface ProjectDrawerProps {
 }
 
 export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
+  const [copiedCmd, setCopiedCmd] = useState(false);
+
+  useEffect(() => {
+    setCopiedCmd(false);
+  }, [project?.id]);
+
+  const handleCopyCommand = (cmd: string) => {
+    navigator.clipboard?.writeText(cmd).catch(() => {});
+    setCopiedCmd(true);
+    window.setTimeout(() => setCopiedCmd(false), 1600);
+  };
   useEffect(() => {
     if (!project) return;
     const prevOverflow = document.body.style.overflow;
@@ -112,6 +123,39 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
                   )}
                 </div>
               </div>
+
+              {/* Install Command (if published package/SDK) */}
+              {project.installCommand && (
+                <div className="mt-6">
+                  <h4 className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                    Install Package
+                  </h4>
+                  <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 font-mono text-xs">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <Terminal className="h-3.5 w-3.5 shrink-0 text-accent" />
+                      <code className="truncate text-ink">{project.installCommand}</code>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyCommand(project.installCommand!)}
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-hairline bg-surface px-2 py-1 text-[11px] text-ink-secondary transition-colors hover:border-accent-border hover:text-accent"
+                      aria-label="Copy install command"
+                    >
+                      {copiedCmd ? (
+                        <>
+                          <Check className="h-3 w-3 text-accent" />
+                          <span className="text-accent">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {/* Overview */}
               <div className="mt-6">

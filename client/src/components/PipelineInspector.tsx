@@ -82,7 +82,7 @@ const SCENARIOS: PipelineScenario[] = [
           'Dedicated SDK package normalizing every producer payload into validated UPLB CLS event envelopes.',
         stack: ['kafka-logger', 'PHP SDK', 'JSON Schema'],
         payload: {
-          sdk: 'uplb-dic/kafka-logger',
+          sdk: 'mimon/kafka-logger',
           schema: 'cls.v1',
           validated: true,
           topic: 'uplb.central.logs',
@@ -337,7 +337,7 @@ const SCENARIOS: PipelineScenario[] = [
           'Emits standardized approval and FSR audit envelopes into UPLB CLS via the kafka-logger SDK.',
         stack: ['kafka-logger', 'UPLB CLS'],
         payload: {
-          sdk: 'uplb-dic/kafka-logger',
+          sdk: 'mimon/kafka-logger',
           topic: 'uplb.central.logs',
           ack: 'all',
         },

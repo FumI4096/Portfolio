@@ -6,7 +6,7 @@ import TrackhubImg from '../images/trackhubimg.jpg';
 import HarbestImg from '../images/harbestimg.jpg';
 import PmsImage from '../images/pmsimage.jpg';
 
-import { FiGithub } from 'react-icons/fi';
+import { FiGithub, FiPackage } from 'react-icons/fi';
 import { DiMsqlServer, DiMysql, DiRedis } from 'react-icons/di';
 import {
   FaJava,
@@ -58,6 +58,7 @@ export interface ProjectProps {
   highlights: string[];
   stack: ProjectStackItem[];
   links?: ProjectLinkItem[];
+  installCommand?: string;
   repoNote?: string;
   ongoingProject?: boolean;
 }
@@ -124,26 +125,38 @@ export const projects: ProjectProps[] = [
   {
     id: 'kafka-logger',
     index: '03',
-    title: 'kafka-logger',
+    title: 'mimon/kafka-logger',
     year: '2026',
-    role: 'Package Author · SDK',
+    role: 'Package Author · Packagist SDK',
     category: 'SDK',
     visualType: 'kafka-sdk',
     description:
-      'Dedicated Kafka payload builder SDK engineered for standardized, schema-consistent message dispatch into UPLB Centralized Logging System.',
+      'Standardized enterprise Kafka log payload builder and schema validator published on Packagist for UPLB Centralized Logging System.',
     overview:
-      'Designed and authored an internal developer SDK that abstracts Kafka message formatting and payload construction for UPLB DIC services. Ensures every emitting application produces uniform, validated log envelopes with minimal integration effort.',
+      'Published PHP/Laravel SDK that abstracts Kafka log envelope construction and schema validation for UPLB DIC services. Guarantees every producer emits consistent, validated payloads into UPLB CLS with minimal setup.',
     highlights: [
-      'Fluent payload builder API enforcing consistent metadata headers, actor context, and event schemas',
-      'Exclusive integration layer powering centralized message handling for UPLB CLS producers',
-      'Reduces cross-service logging drift and accelerates onboarding of new Laravel/PHP microservices',
+      'Fluent payload builder API enforcing consistent metadata headers, actor context, and strict schema validation',
+      'Published on Packagist (mimon/kafka-logger) for seamless Composer installation across Laravel/PHP services',
+      'Eliminates cross-service logging drift and standardizes centralized message handling for UPLB CLS',
     ],
     stack: [
       { icon: FaPhp, label: 'PHP' },
       { icon: FaLaravel, label: 'Laravel' },
       { icon: SiApachekafka, label: 'Apache Kafka' },
     ],
-    repoNote: 'Internal · UPLB DIC Package',
+    installCommand: 'composer require mimon/kafka-logger',
+    links: [
+      {
+        icon: FiGithub,
+        label: 'GitHub',
+        href: 'https://github.com/FumI4096/kafka-logger',
+      },
+      {
+        icon: FiPackage,
+        label: 'Packagist',
+        href: 'https://packagist.org/packages/mimon/kafka-logger',
+      },
+    ],
   },
   {
     id: 'yakuza-platform',

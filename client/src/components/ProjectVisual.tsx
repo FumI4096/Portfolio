@@ -12,17 +12,17 @@ export default function ProjectVisual({ type }: ProjectVisualProps) {
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-accent" />
           <span className="font-display text-xs font-semibold text-ink">
-            kafka-logger · SDK
+            mimon/kafka-logger
           </span>
         </div>
         <span className="rounded border border-accent-border bg-accent-soft px-1.5 py-0.5 text-[9px] text-accent">
-          PAYLOAD BUILDER
+          PACKAGIST SDK
         </span>
       </div>
 
       <div className="my-2 rounded-lg border border-hairline bg-surface p-3 text-[10px] leading-relaxed">
-        <p className="text-ink-muted">{'// Standardized UPLB CLS event builder'}</p>
-        <p className="mt-1">
+        <p className="text-ink-muted">$ composer require mimon/kafka-logger</p>
+        <p className="mt-2">
           <span className="text-accent">KafkaLogger</span>
           <span className="text-ink-muted">::</span>
           <span className="text-ink">topic</span>
@@ -39,21 +39,16 @@ export default function ProjectVisual({ type }: ProjectVisualProps) {
         </p>
         <p className="pl-3">
           <span className="text-ink-muted">-&gt;</span>
-          <span className="text-ink">payload</span>
-          <span className="text-ink-muted">([</span>
-          <span className="text-ink-secondary">&apos;action&apos; =&gt; &apos;approved&apos;</span>
-          <span className="text-ink-muted">])</span>
-        </p>
-        <p className="pl-3">
-          <span className="text-ink-muted">-&gt;</span>
+          <span className="text-ink">validate</span>
+          <span className="text-ink-muted">()-&gt;</span>
           <span className="text-ink">build</span>
           <span className="text-ink-muted">();</span>
         </p>
       </div>
 
       <div className="flex items-center justify-between text-[9px] text-ink-muted">
-        <span>PACKAGE: UPLB-DIC / KAFKA-LOGGER</span>
-        <span className="text-accent">TYPED CONTRACT</span>
+        <span>PAYLOAD BUILDER &amp; SCHEMA VALIDATOR</span>
+        <span className="text-accent">PUBLIC</span>
       </div>
     </div>
   );
