@@ -1,55 +1,108 @@
-import { useRef } from "react";
-import { CarouselRowProps } from "../assets/constants/languages.ts";
-import useEmblaCarousel from "embla-carousel-react";
-import AutoScroll from "embla-carousel-auto-scroll";
-import { backEndIcons, frontEndIcons, toolIcons } from "../assets/constants/languages";
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  allStackIcons,
+  backEndIcons,
+  frontEndIcons,
+  StackCategory,
+  toolIcons,
+} from '../assets/constants/languages';
+import LanguageIcon from '../components/LanguageIcons';
+import { EDITORIAL_EASE, FadeUp } from '../components/MotionPrimitives';
 
-import LanguageIcon from "../components/LanguageIcons";
+type StackTab = 'All' | StackCategory;
 
-// Reusable carousel row component
-function CarouselRow({ icons, direction = "forward" }: CarouselRowProps) {
-    const looped = [...icons, ...icons];
-
-    const autoScroll = useRef(
-        AutoScroll({ speed: 1, direction, stopOnInteraction: false, stopOnMouseEnter: true })
-    );
-
-    const [emblaRef] = useEmblaCarousel(
-        { loop: true, dragFree: true, align: "start" },
-        [autoScroll.current]
-    );
-
-    return (
-        <div className="relative w-full flex">
-            {/* Left blur */}
-            <div className="absolute left-0 top-0 h-full w-24 z-10 pointer-events-none
-                            bg-gradient-to-r from-background to-transparent" />
-            {/* Right blur */}
-            <div className="absolute right-0 top-0 h-full w-24 z-10 pointer-events-none
-                            bg-gradient-to-l from-background to-transparent" />
-
-            <div className="overflow-hidden" ref={emblaRef}>
-                <div className="flex">
-                    {looped.map(({ icon, iconLanguage }, i) => (
-                        <div key={i} className="flex-none ml-10 max-md:ml-6 max-sm:ml-2">
-                            <LanguageIcon icon={icon} iconLanguage={iconLanguage} />
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </div>
-    );
-}
+const TABS: StackTab[] = [
+  'All',
+  'Frontend',
+  'Backend & Data',
+  'Infrastructure & Tools',
+];
 
 export default function Stack() {
-    return (
-        <section
-            id="services"
-            className="h-auto flex items-center justify-between flex-col gap-5 md:gap-10"
+  const [activeTab, setActiveTab] = useState<StackTab>('All');
+
+  const items =
+    activeTab === 'All'
+      ? allStackIcons
+      : activeTab === 'Frontend'
+        ? frontEndIcons
+        : activeTab === 'Backend & Data'
+          ? backEndIcons
+          : toolIcons;
+
+  return (
+    <section id="stack" className="border-t border-hairline py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <FadeUp>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-accent">
+                03 / Technical Matrix
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Stack &amp; Tooling
+              </h2>
+              <p className="mt-2 max-w-lg text-sm text-ink-secondary">
+                Languages, frameworks, databases, and distributed infrastructure used across
+                production environments and personal systems.
+              </p>
+            </div>
+
+            {/* Category Tabs */}
+            <div className="flex flex-wrap gap-1 self-start rounded-lg border border-hairline bg-surface p-1 lg:self-auto">
+              {TABS.map((tab) => {
+                const active = activeTab === tab;
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setActiveTab(tab)}
+                    className={`relative cursor-pointer rounded-md px-3 py-1.5 font-mono text-xs transition-colors ${
+                      active
+                        ? 'text-ink'
+                        : 'text-ink-muted hover:text-ink-secondary'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="stack-tab-pill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-md border border-hairline-strong bg-elevated"
+                      />
+                    )}
+                    <span className="relative z-10">{tab}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </FadeUp>
+
+        <motion.div
+          layout
+          className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
         >
-            <CarouselRow icons={frontEndIcons} />
-            <CarouselRow icons={backEndIcons} direction="backward" />
-            <CarouselRow icons={toolIcons} />
-        </section>
-    );
+          <AnimatePresence mode="popLayout">
+            {items.map((item) => (
+              <motion.div
+                key={`${item.category}-${item.iconLanguage}`}
+                layout
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+              >
+                <LanguageIcon
+                  icon={item.icon}
+                  iconLanguage={item.iconLanguage}
+                  category={item.category}
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+    </section>
+  );
 }

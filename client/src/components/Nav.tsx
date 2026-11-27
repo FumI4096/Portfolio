@@ -1,54 +1,233 @@
-import { FaHome } from "react-icons/fa";
-import { GrTasks } from "react-icons/gr";
-import { PiCertificateFill } from "react-icons/pi";
-import { BiSolidPhoneCall } from "react-icons/bi";
-import { BsPersonFillGear } from "react-icons/bs";
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Command, Menu, Moon, Sun, X } from 'lucide-react';
+import BrandMark from './BrandMark';
+import { useTheme } from '../context/ThemeContext';
+import { EDITORIAL_EASE } from './MotionPrimitives';
 
-function scrollSection(section: string){
-    window.location.href = section
+interface NavProps {
+  onOpenPalette: () => void;
 }
 
-export default function Nav(){
+const NAV_LINKS = [
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'credentials', label: 'Credentials' },
+  { id: 'contacts', label: 'Contact' },
+];
 
-    const navItems = [
-        { icon: FaHome, label: "Home", section: "/#home" },
-        { icon: GrTasks, label: "Projects", section: "/#projects" },
-        { icon: BsPersonFillGear, label: "Experiences", section: "/#experience" },
-        { icon: PiCertificateFill, label: "Credentials", section: "/#credentials" },
-        { icon: BiSolidPhoneCall, label: "Contacts", section: "/#contacts" }
-    ]
+export default function Nav({ onOpenPalette }: NavProps) {
+  const { theme, toggleTheme } = useTheme();
+  const [activeSection, setActiveSection] = useState<string>('home');
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const lockUntilRef = useRef<number>(0);
 
-    return (
-        <nav className='fixed h-auto w-auto flex flex-col gap-7 rounded-full justify-between item-center left-11 top-[50%] -translate-y-[50%] z-50 max-xl:left-7 
-        max-lg:w-full 
-        max-lg:bottom-0 
-        max-lg:left-0 
-        max-lg:flex-row 
-        max-lg:top-auto 
-        max-lg:bg-primary-gray-4/80 
-        max-lg:rounded-none 
-        max-lg:translate-0
-        max-lg:px-10
-        max-lg:py-2.5
-        max-sm:px-8
-        max-sm:gap-0
-        max-xs:px-2
-        '
-        >
-            {navItems.map((item, index) => (
-                <a
-                    key={index}
-                    onClick={() => scrollSection(item.section)}
-                    className="group cursor-pointer relative max-lg:flex max-lg:flex-col-reverse max-lg:items-center max-lg:gap-1.5"
-                >
-                    <span className="hidden opacity-0 absolute left-2 text-0 px-11 top-[50%] -translate-y-[50%] text-white font-poppins-medium lg:group-hover:block lg:group-hover:animate-nav-display max-lg:static max-lg:block max-lg:opacity-100 max-lg:p-0 max-lg:text-[0.80rem] max-md:text-[0.70rem] max-sm:text-[0.49rem]">
-                        {item.label}
-                    </span>
-                    <div className="p-3 rounded-full border-3 flex justify-center items-center transition lg:group-hover:bg-white max-lg:border-none">
-                        <item.icon className="text-[1.25rem] text-white transition lg:group-hover:text-primary-gray-2 md-text-[1.45rem]"/>
-                    </div>
-                </a>
-            ))}
+  useEffect(() => {
+    const ids = ['home', ...NAV_LINKS.map((l) => l.id)];
+    let rafId = 0;
+
+    const updateActive = () => {
+      if (Date.now() < lockUntilRef.current) return;
+
+      const scrollY = window.scrollY;
+      const viewportBottom = scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (viewportBottom >= docHeight - 24) {
+        setActiveSection(ids[ids.length - 1]);
+        return;
+      }
+
+      const probeY = scrollY + 140;
+      let current = ids[0];
+
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + scrollY;
+        if (top <= probeY) {
+          current = id;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateActive();
+      });
+    };
+
+    updateActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    setMobileOpen(false);
+    setActiveSection(id);
+    lockUntilRef.current = Date.now() + 650;
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-hairline bg-canvas/80 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+        {/* Identity + Live Section Path */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => scrollToSection('home')}
+            className="inline-flex cursor-pointer items-center rounded-lg border border-hairline bg-surface px-2.5 py-1.5 transition-colors hover:border-accent-border focus:outline-none"
+            aria-label="Scroll to top"
+          >
+            <BrandMark />
+          </button>
+          <div
+            className="hidden items-center gap-1 overflow-hidden font-mono text-[11px] text-ink-muted sm:flex"
+            aria-live="polite"
+          >
+            <span className="text-accent">~/</span>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={activeSection}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
+                className="text-ink-secondary"
+              >
+                {activeSection}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Desktop Links */}
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => scrollToSection(link.id)}
+                className={`relative cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                  isActive
+                    ? 'text-ink'
+                    : 'text-ink-secondary hover:text-ink'
+                }`}
+              >
+                <span>{link.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-indicator"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-x-3 -bottom-[17px] h-[2px] rounded-full bg-accent"
+                  />
+                )}
+              </button>
+            );
+          })}
         </nav>
-    )
+
+        {/* Controls */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 font-mono text-[11px] text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
+            aria-label="Open command palette"
+          >
+            <Command className="h-3.5 w-3.5 text-accent" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="rounded bg-elevated px-1.5 py-0.5 text-[10px] text-ink-muted">
+              ⌘K
+            </kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-hairline bg-surface text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={theme}
+                initial={{ opacity: 0, rotate: -30, scale: 0.8 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 30, scale: 0.8 }}
+                transition={{ duration: 0.16 }}
+              >
+                {theme === 'dark' ? (
+                  <Sun className="h-4 w-4 text-accent" />
+                ) : (
+                  <Moon className="h-4 w-4 text-accent" />
+                )}
+              </motion.span>
+            </AnimatePresence>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-hairline bg-surface text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink md:hidden"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Dropdown */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+            className="overflow-hidden border-t border-hairline bg-surface md:hidden"
+            aria-label="Mobile Navigation"
+          >
+            <div className="flex flex-col gap-1 px-5 py-3">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <button
+                    key={link.id}
+                    type="button"
+                    onClick={() => scrollToSection(link.id)}
+                    className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-elevated text-accent'
+                        : 'text-ink-secondary hover:bg-elevated/60 hover:text-ink'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
+                  </button>
+                );
+              })}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
 }

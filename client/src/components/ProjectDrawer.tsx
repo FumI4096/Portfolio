@@ -1,0 +1,202 @@
+import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Lock, X } from 'lucide-react';
+import { ProjectProps } from '../assets/constants/projects';
+import { EDITORIAL_EASE } from './MotionPrimitives';
+import ProjectVisual from './ProjectVisual';
+
+interface ProjectDrawerProps {
+  project: ProjectProps | null;
+  onClose: () => void;
+}
+
+export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
+  useEffect(() => {
+    if (!project) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [project, onClose]);
+
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          className="fixed inset-0 z-[95] flex justify-end bg-black/60 backdrop-blur-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title} case study`}
+        >
+          <motion.aside
+            className="flex h-full w-full max-w-xl flex-col border-l border-hairline bg-surface shadow-2xl"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.36, ease: EDITORIAL_EASE }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Sticky Header */}
+            <div className="flex items-center justify-between border-b border-hairline px-6 py-4">
+              <div className="flex items-center gap-2.5 font-mono text-xs text-ink-muted">
+                <span className="text-accent">{project.index}</span>
+                <span>/</span>
+                <span>{project.category}</span>
+                <span>·</span>
+                <span>{project.year}</span>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer rounded-lg border border-hairline p-1.5 text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
+                aria-label="Close project details"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Scrollable Body */}
+            <div className="flex-1 overflow-y-auto px-6 py-6">
+              {/* Title & Role */}
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1 font-mono text-xs text-ink-secondary">
+                    {project.role}
+                  </p>
+                </div>
+                {project.ongoingProject && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-border bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-accent">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    In Development
+                  </span>
+                )}
+              </div>
+
+              {/* Minimal Browser-Framed Preview */}
+              <div className="mt-6 overflow-hidden rounded-xl border border-hairline bg-elevated">
+                <div className="flex items-center gap-1.5 border-b border-hairline bg-surface/80 px-3 py-2">
+                  <span className="h-2 w-2 rounded-full bg-hairline-strong" />
+                  <span className="h-2 w-2 rounded-full bg-hairline-strong" />
+                  <span className="h-2 w-2 rounded-full bg-hairline-strong" />
+                  <span className="ml-2 truncate font-mono text-[10px] text-ink-muted">
+                    preview://{project.id}
+                  </span>
+                </div>
+                <div className="aspect-[16/10] w-full overflow-hidden bg-canvas">
+                  {project.visualType ? (
+                    <ProjectVisual type={project.visualType} />
+                  ) : (
+                    <img
+                      src={project.picture}
+                      alt={`${project.title} interface preview`}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  )}
+                </div>
+              </div>
+
+              {/* Overview */}
+              <div className="mt-6">
+                <h4 className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                  Overview
+                </h4>
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  {project.overview}
+                </p>
+              </div>
+
+              {/* Engineering Highlights */}
+              <div className="mt-6">
+                <h4 className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                  Engineering Highlights
+                </h4>
+                <ul className="mt-3 flex flex-col gap-2.5">
+                  {project.highlights.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary"
+                    >
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Stack */}
+              <div className="mt-6">
+                <h4 className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                  Technology Stack
+                </h4>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {project.stack.map(({ icon: Icon, label }) => (
+                    <span
+                      key={label}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-elevated px-2.5 py-1.5 font-mono text-xs text-ink"
+                    >
+                      <Icon className="h-3.5 w-3.5 text-accent" />
+                      <span>{label}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer Action Bar */}
+            <div className="flex items-center justify-between gap-3 border-t border-hairline bg-elevated/40 px-6 py-4">
+              {project.links && project.links.length > 0 ? (
+                <div className="flex flex-wrap gap-2">
+                  {project.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 font-mono text-xs font-medium text-canvas transition-opacity hover:opacity-85"
+                    >
+                      <link.icon className="h-3.5 w-3.5" />
+                      <span>{link.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <span className="inline-flex items-center gap-2 font-mono text-xs text-ink-muted">
+                  <Lock className="h-3.5 w-3.5" />
+                  <span>{project.repoNote ?? 'Private / Client Repository'}</span>
+                </span>
+              )}
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer rounded-lg border border-hairline px-3.5 py-2 font-mono text-xs text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
+              >
+                Close
+              </button>
+            </div>
+          </motion.aside>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
+  );
+}

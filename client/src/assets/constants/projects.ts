@@ -1,80 +1,286 @@
+import CfnrImg from '../images/cfnrlegacy.jpg';
+import ClsImg from '../images/uplbcls.jpg';
 import YzImg from '../images/yzplatform.png';
 import KdrImg from '../images/kdrimg.png';
 import TrackhubImg from '../images/trackhubimg.jpg';
 import HarbestImg from '../images/harbestimg.jpg';
 import PmsImage from '../images/pmsimage.jpg';
-import PrintingImg from '../images/printingimg.png';
-import ArtisanImg from '../images/artisanimg.png';
 
-import { FiGithub } from "react-icons/fi";
-import { DiMsqlServer, DiMysql, DiRedis  } from "react-icons/di";
-import { FaJava, FaAndroid, FaPython, FaLaravel, FaDiscord, FaReact, FaNodeJs } from "react-icons/fa";
-import { SiSqlite, SiClarifai, SiFlask, SiExpress, SiMongodb, SiPrisma } from "react-icons/si";
-import { AiOutlineOpenAI } from "react-icons/ai";
-import { LuSpeech } from "react-icons/lu";
-import { BiLogoPostgresql } from "react-icons/bi";
+import { FiGithub } from 'react-icons/fi';
+import { DiMsqlServer, DiMysql, DiRedis } from 'react-icons/di';
+import {
+  FaJava,
+  FaAndroid,
+  FaPython,
+  FaLaravel,
+  FaDiscord,
+  FaPhp,
+  FaDocker,
+} from 'react-icons/fa';
+import {
+  SiSqlite,
+  SiClarifai,
+  SiFlask,
+  SiApachekafka,
+  SiFilament,
+} from 'react-icons/si';
+import { RiTailwindCssFill } from 'react-icons/ri';
+import { AiOutlineOpenAI } from 'react-icons/ai';
+import { LuSpeech } from 'react-icons/lu';
+import { BiLogoPostgresql } from 'react-icons/bi';
 import { IconType } from 'react-icons';
+import { ProjectVisualType } from '../../components/ProjectVisual';
+
+export type ProjectCategory = 'Systems' | 'SDK';
+
+export interface ProjectStackItem {
+  icon: IconType;
+  label: string;
+}
+
+export interface ProjectLinkItem {
+  icon: IconType;
+  label: string;
+  href: string;
+}
 
 export interface ProjectProps {
-    title: string;
-    picture: string;
-    description: string;
-    linkIconDisplay?: IconType[];
-    links?: string[];
-    langIconDisplay: IconType[];
-    ongoingProject?: boolean;
+  id: string;
+  index: string;
+  title: string;
+  year: string;
+  role: string;
+  category: ProjectCategory;
+  picture?: string;
+  visualType?: ProjectVisualType;
+  description: string;
+  overview: string;
+  highlights: string[];
+  stack: ProjectStackItem[];
+  links?: ProjectLinkItem[];
+  repoNote?: string;
+  ongoingProject?: boolean;
 }
 
 export const projects: ProjectProps[] = [
-    {
-        "title": "Artisan Portfolio",
-        "picture": ArtisanImg,
-        "description": "A portfolio website showcasing artisan's work and skills.",
-        "langIconDisplay": [DiMysql, SiExpress, FaReact, FaNodeJs, SiPrisma],
-        "ongoingProject": true
-    },
-    {
-        "title": "CreativeCorner",
-        "picture": PrintingImg,
-        "description": "A personalized printing business system for managing orders, inventory, and customer information.",
-        "langIconDisplay": [SiMongodb, BiLogoPostgresql, SiExpress, FaReact, FaNodeJs],
-        "ongoingProject": true
-    },
-    {
-        "title": "Yakuza Platform",
-        "picture": YzImg,
-        "description": "A staff portal with a dedicated discord bot for the Yakuza staff community.",
-        "langIconDisplay": [FaLaravel, BiLogoPostgresql, FaDiscord]
-    },
-    {  
-        "title": "KidDoReads",
-        "picture": KdrImg,
-        "description": "An English literacy learning platform for Grade 3 students.",
-        "langIconDisplay": [SiFlask, DiMysql, LuSpeech, DiRedis, AiOutlineOpenAI]
-    },
-    {
-        "title": "TrackHub",
-        "picture": TrackhubImg,
-        "description": "A mobile platform for lost and found items.",
-        "linkIconDisplay": [FiGithub],
-        "links": ["https://github.com/FumI4096/TrackHub"],
-        "langIconDisplay": [FaJava, SiClarifai, SiSqlite, FaAndroid, AiOutlineOpenAI]
-    },
-    {
-        "title": "HarBest",
-        "picture": HarbestImg,
-        "description": "A kiosk platform for selling and promoting agricultural tools.",
-        "linkIconDisplay": [FiGithub],
-        "links": ["https://github.com/FumI4096/HarBest"],
-        "langIconDisplay": [FaJava, DiMysql]
-    },
-    {
-        "title": "Payroll System",
-        "picture": PmsImage,
-        "description": "A payroll system for managing employee salaries and benefits.",
-        "linkIconDisplay": [FiGithub],
-        "links": ["https://github.com/FumI4096/Payroll-System"],
-        "langIconDisplay": [FaPython, DiMsqlServer]
-    }
-
-]
+  {
+    id: 'cfnr-legacy',
+    index: '01',
+    title: 'CFNR Legacy',
+    year: '2026',
+    role: 'Full-Stack Developer · UPLB DIC',
+    category: 'Systems',
+    picture: CfnrImg,
+    description:
+      'Management information system for UPLB CFNR featuring document workflows, Kafka personnel retrievals, committee approval paths, and FSR workload computation.',
+    overview:
+      'Engineered for the University of the Philippines Los Baños — College of Forestry and Natural Resources (CFNR) under UPLB DIC. Unifies institutional document management, real-time Kafka-filtered retrievals across personnel, appointments, and units, multi-stage contributor/committee approval queues, and automated Faculty Service Record (FSR) workload computation.',
+    highlights: [
+      'Built Kafka-filtered data retrieval flows syncing personnel, appointments, and academic units seamlessly',
+      'Designed a raw submission approval-path module supporting multi-level review across contributors and committees',
+      'Engineered the Faculty Service Record (FSR) module computing unit credits across published research, course workload, and institutional service',
+      'Built with Laravel, Filament, PostgreSQL, and Dockerized local/production workflows',
+    ],
+    stack: [
+      { icon: FaLaravel, label: 'Laravel' },
+      { icon: SiFilament, label: 'Filament' },
+      { icon: RiTailwindCssFill, label: 'Tailwind CSS' },
+      { icon: BiLogoPostgresql, label: 'PostgreSQL' },
+      { icon: DiRedis, label: 'Redis' },
+      { icon: SiApachekafka, label: 'Apache Kafka' },
+      { icon: FaDocker, label: 'Docker' },
+    ],
+    repoNote: 'Internal · UPLB DIC System',
+    ongoingProject: true,
+  },
+  {
+    id: 'uplb-cls',
+    index: '02',
+    title: 'UPLB CLS',
+    year: '2026',
+    role: 'Backend & Messaging Engineer · UPLB DIC',
+    category: 'Systems',
+    picture: ClsImg,
+    description:
+      'Centralized Logging System aggregating structured audit events and operational telemetry across UPLB enterprise applications via Apache Kafka.',
+    overview:
+      'Core institutional observability and audit logging infrastructure developed for UPLB Digital Innovation Center. Standardizes how distributed university applications emit, transport, validate, and retain structured activity logs through an event-driven Kafka backbone.',
+    highlights: [
+      'Unified centralized message handling across independent UPLB information systems via Apache Kafka topics',
+      'Enforced consistent structured log contracts with hot indexed querying and long-term cold storage archival',
+      'Integrated seamlessly with the companion kafka-logger SDK to eliminate boilerplate across producer services',
+    ],
+    stack: [
+      { icon: SiApachekafka, label: 'Apache Kafka' },
+      { icon: FaLaravel, label: 'Laravel' },
+      { icon: SiFilament, label: 'Filament' },
+      { icon: RiTailwindCssFill, label: 'Tailwind CSS' },
+      { icon: BiLogoPostgresql, label: 'PostgreSQL' },
+      { icon: DiRedis, label: 'Redis' },
+      { icon: FaDocker, label: 'Docker' },
+    ],
+    repoNote: 'Internal · UPLB DIC Infrastructure',
+  },
+  {
+    id: 'kafka-logger',
+    index: '03',
+    title: 'kafka-logger',
+    year: '2026',
+    role: 'Package Author · SDK',
+    category: 'SDK',
+    visualType: 'kafka-sdk',
+    description:
+      'Dedicated Kafka payload builder SDK engineered for standardized, schema-consistent message dispatch into UPLB Centralized Logging System.',
+    overview:
+      'Designed and authored an internal developer SDK that abstracts Kafka message formatting and payload construction for UPLB DIC services. Ensures every emitting application produces uniform, validated log envelopes with minimal integration effort.',
+    highlights: [
+      'Fluent payload builder API enforcing consistent metadata headers, actor context, and event schemas',
+      'Exclusive integration layer powering centralized message handling for UPLB CLS producers',
+      'Reduces cross-service logging drift and accelerates onboarding of new Laravel/PHP microservices',
+    ],
+    stack: [
+      { icon: FaPhp, label: 'PHP' },
+      { icon: FaLaravel, label: 'Laravel' },
+      { icon: SiApachekafka, label: 'Apache Kafka' },
+    ],
+    repoNote: 'Internal · UPLB DIC Package',
+  },
+  {
+    id: 'yakuza-platform',
+    index: '04',
+    title: 'Yakuza Platform',
+    year: '2026',
+    role: 'Backend & Bot Engineer',
+    category: 'Systems',
+    picture: YzImg,
+    description:
+      'Authenticated staff operations portal synchronized with a dedicated Discord bot for community moderation.',
+    overview:
+      'Built a centralized Laravel staff management portal gated via Discord OAuth2, paired with a companion Discord bot that mirrors staff permissions, operational logs, and community workflows.',
+    highlights: [
+      'Discord OAuth2 authentication with role-gated authorization for verified staff members',
+      'PostgreSQL-backed staff directory, activity tracking, and synchronized bot commands',
+      'Clean server-rendered portal interface designed for fast operational triage',
+    ],
+    stack: [
+      { icon: FaLaravel, label: 'Laravel' },
+      { icon: BiLogoPostgresql, label: 'PostgreSQL' },
+      { icon: FaDiscord, label: 'Discord API' },
+    ],
+  },
+  {
+    id: 'kiddoreads',
+    index: '05',
+    title: 'KidDoReads',
+    year: '2025',
+    role: 'Lead Developer · Capstone',
+    category: 'Systems',
+    picture: KdrImg,
+    description:
+      'AI-assisted English literacy and phonemic assessment platform deployed for Grade 3 students and educators.',
+    overview:
+      'Architected and led development of a full-stack literacy platform for Colegio de San Juan de Letran Calamba, actively serving 60 students, 1 teacher, and 1 assistant principal across structured reading assessments.',
+    highlights: [
+      'Integrated OpenAI API for an educator assistant chatbot and Speechgen.io text-to-speech for pronunciation modules',
+      'Redis caching paired with MySQL & Flask REST APIs to keep classroom sessions fast and reliable',
+      'Successfully deployed and maintained on DigitalOcean over a 5-week live classroom rollout',
+    ],
+    stack: [
+      { icon: SiFlask, label: 'Flask' },
+      { icon: DiMysql, label: 'MySQL' },
+      { icon: DiRedis, label: 'Redis' },
+      { icon: AiOutlineOpenAI, label: 'OpenAI' },
+      { icon: LuSpeech, label: 'Text-to-Speech' },
+    ],
+  },
+  {
+    id: 'trackhub',
+    index: '06',
+    title: 'TrackHub',
+    year: '2024',
+    role: 'Android Developer',
+    category: 'Systems',
+    picture: TrackhubImg,
+    description:
+      'Campus lost-and-found Android application with AI-powered image tagging and item matching feeds.',
+    overview:
+      'Native Android mobile platform enabling students to report, categorize, and comment on lost or found campus belongings using computer vision classification to speed up item recovery.',
+    highlights: [
+      'Integrated Clarifai vision API and OpenAI to assist with automatic item categorization and descriptions',
+      'Native Java & Android SDK implementation with local SQLite persistence',
+      'Real-time community feed for lost/found posts and threaded recovery comments',
+    ],
+    stack: [
+      { icon: FaJava, label: 'Java' },
+      { icon: FaAndroid, label: 'Android' },
+      { icon: SiSqlite, label: 'SQLite' },
+      { icon: SiClarifai, label: 'Clarifai' },
+      { icon: AiOutlineOpenAI, label: 'OpenAI' },
+    ],
+    links: [
+      {
+        icon: FiGithub,
+        label: 'GitHub Repository',
+        href: 'https://github.com/FumI4096/TrackHub',
+      },
+    ],
+  },
+  {
+    id: 'harbest',
+    index: '07',
+    title: 'HarBest',
+    year: '2024',
+    role: 'Software Developer',
+    category: 'Systems',
+    picture: HarbestImg,
+    description:
+      'Self-service agricultural kiosk platform for browsing soils, fertilizers, and farm tools with live order costing.',
+    overview:
+      'Desktop kiosk commerce system built in Java and MySQL for agricultural supply storefronts, enabling quick category browsing, quantity adjustments, discount calculations, and cart checkout.',
+    highlights: [
+      'Category-driven kiosk UI with instant discount and running order-cost computation',
+      'MySQL relational product inventory and transactional order recording',
+      'Touch-friendly layout tailored for quick in-store customer ordering',
+    ],
+    stack: [
+      { icon: FaJava, label: 'Java' },
+      { icon: DiMysql, label: 'MySQL' },
+    ],
+    links: [
+      {
+        icon: FiGithub,
+        label: 'GitHub Repository',
+        href: 'https://github.com/FumI4096/HarBest',
+      },
+    ],
+  },
+  {
+    id: 'payroll-system',
+    index: '08',
+    title: 'Payroll System',
+    year: '2024',
+    role: 'Software Developer',
+    category: 'Systems',
+    picture: PmsImage,
+    description:
+      'Desktop payroll and employee records system handling compensation calculations, benefits, and leave filings.',
+    overview:
+      'Python desktop application connected to Microsoft SQL Server for structured employee onboarding, administrative role assignment, leave filing, and automated salary computation.',
+    highlights: [
+      'Role-based employee registration and departmental classification workflows',
+      'Integrated leave-filing queue and payroll deduction/benefit computation',
+      'Structured MS SQL Server schema ensuring reliable financial record storage',
+    ],
+    stack: [
+      { icon: FaPython, label: 'Python' },
+      { icon: DiMsqlServer, label: 'MS SQL Server' },
+    ],
+    links: [
+      {
+        icon: FiGithub,
+        label: 'GitHub Repository',
+        href: 'https://github.com/FumI4096/Payroll-System',
+      },
+    ],
+  },
+];

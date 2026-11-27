@@ -1,26 +1,38 @@
-import CertificateCard from "../components/CertificateCard";
+import CertificateCard from '../components/CertificateCard';
+import { certificates } from '../assets/constants/certificates';
+import { FadeUp, StaggerGroup, StaggerItem } from '../components/MotionPrimitives';
 
-import { certificates } from "../assets/constants/certificates.ts";
+export default function Certificates() {
+  return (
+    <section id="credentials" className="border-t border-hairline py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <FadeUp>
+          <p className="font-mono text-xs uppercase tracking-widest text-accent">
+            04 / Verified Credentials
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Certifications
+          </h2>
+          <p className="mt-2 max-w-lg text-sm text-ink-secondary">
+            Industry-verified badges and system design credentials. Select any item to
+            verify directly with the issuer.
+          </p>
+        </FadeUp>
 
-export default function Certificate(){
-    return (
-        <section id="credentials" className='max-w-[1700px] mx-auto h-auto flex flex-col bg-primary-gray-1 px-14rem py-10rem items-center justify-between max-2xl:h-auto max-xl:py-6rem max-xl:px-8rem max-sm:px-[4.5rem] max-xs:px-[1rem]'>
-            <h2 className="font-poppins-semibold text-5xl mb-[15rem] text-white max-2xl:mb-[5rem] max-md:text-4xl">My Credentials</h2>
-            <ul className='grid grid-cols-2 h-auto w-full gap-11 max-[1460px]:grid-cols-1 max-[1460px]:gap-10'> 
-                {certificates.map((certificate, index) => {
-                        return (
-                            <CertificateCard 
-                            key={index}
-                            title={certificate.title}
-                            picture={certificate.picture}
-                            issued={certificate.issued}
-                            link={certificate.link}
-                            />
-                        )
-                    }
-                )}
-                
-            </ul>
-        </section>
-    )
+        <StaggerGroup className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {certificates.map((certificate, index) => (
+            <StaggerItem key={`${certificate.title}-${index}`}>
+              <CertificateCard
+                title={certificate.title}
+                issuer={certificate.issuer}
+                picture={certificate.picture}
+                issued={certificate.issued}
+                link={certificate.link}
+              />
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+      </div>
+    </section>
+  );
 }

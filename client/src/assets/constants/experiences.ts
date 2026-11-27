@@ -1,48 +1,97 @@
 export interface ExperienceProps {
-    date: string;
-    role: string;
-    positionType?: string;
-    title: string;
-    client: string;
-    orderedList: string[];
-    stackTags: string[];
+  date: string;
+  role: string;
+  positionType?: string;
+  title: string;
+  client: string;
+  isCurrent?: boolean;
+  orderedList: string[];
+  stackTags: string[];
 }
 
 export const experiences: ExperienceProps[] = [
-    {
-        "date": "September 2026 - Present",
-        "role": "Full-Stack Developer (Programmer)",
-        "positionType": "Contract",
-        "title": "",
-        "client": "University of the Philippines - Los Baños (UPLB) - Digital Innovative Center (DIC)",
-        "orderedList": ["Created a kafka payload builder package, exclusive for centralized message handling for UPLB's Centralized Logging System", "Contributed to the development of multiple file imports for SalaryDocs, a system of UPLB, through RustFS", "Developed a management information system, CFNR Legacy, for College of Forestry and Natural Resources (CFNR), featuring document management, kafka filtering retrievals from personnels, appointments, and units, and raw submission approval-path module for contributors and committees.", "Included a faculty service record (FSR) module in CFNR Legacy, indicating unit computation among workloads comprising of published researches, course workload, and other contributions."],
-        "stackTags": ["Laravel", "Filament", "PostgreSQL", "MySQL", "Kafka", "Git", "Docker", "RustFS, SMTP"]
-    },
-    {
-        "date": "August 2026 - September 2026",
-        "role": "Full-Stack Developer",
-        "positionType": "Internship",
-        "title": "",
-        "client": "CertiCode",
-        "orderedList": ["Created a basic reservation system, implemented with message queues for emails, JWT authentication, and Google OAuth", "Designed the reservation system's high-level architecture, including database schema, REST APIs, and user workflows"],
-        "stackTags": ["Laravel", "ReactJS", "MySQL", "Google OAuth", "SMTP"]
-    },
-    {
-        "date": "March 2026 - May 2026",
-        "role": "Full-Stack Developer",
-        "positionType": "Internship",
-        "title": "Training Management System",
-        "client": "Department of Information and Communications Technology (DICT) - CALABARZON",
-        "orderedList": ["Collaborated with fellow interns to develop a full-stack Training Management System for DICT, primarily contributing to backend development and testing", "Desiged the system's database schema", "Developing and testing REST API endpoints for course management and registration workflows for staff users", "Developed 90% of the admin panel's client and server side, including staff management, course management, JWT authentication and audit logging features"],
-        "stackTags": ["ReactJS", "Flask", "PostgreSQL", "Python", "SQLAlchemy", "Git" , "Postman", "Axios"]
-    },
-    {
-        "date": "January 2025 - January 2026",
-        "role": "Lead Developer",
-        "positionType": "Capstone Project",
-        "title": "KidDoReads",
-        "client": "Colegio de San Juan de Letran Calamba - Basic Education Department",
-        "orderedList": ["Designed full system architecture, including database schema, REST APIs, and user workflows, diagrams, and logic", "Developed role-based system used by 60 students, 1 teacher, and 1 assistant principal", "Integrated AI services using the OpenAI API, including a chatbot to assist teachers and text-to-speech for students", "Successfully deployed and maintained system for 5 weeks with stable performance and active usage"],
-        "stackTags": ["HTML", "CSS", "JavaScript", "Python", "MySQL", "OpenAI", "Flask", "Speechgen.io", "DigitalOcean", "Git" ,"Thunder Client"]
-    }
-]
+  {
+    date: 'Sep 2026 — Present',
+    role: 'Full-Stack Developer (Programmer)',
+    positionType: 'Contract',
+    title: 'CFNR Legacy & UPLB CLS',
+    client:
+      'University of the Philippines Los Baños (UPLB) — Digital Innovation Center (DIC)',
+    isCurrent: true,
+    orderedList: [
+      "Created a Kafka payload builder package exclusively for centralized message handling in UPLB's Centralized Logging System.",
+      'Contributed to the development of multi-file imports for SalaryDocs, a UPLB enterprise system, backed by RustFS object storage.',
+      'Developed CFNR Legacy, a management information system for the College of Forestry and Natural Resources (CFNR), featuring document management, Kafka-filtered retrievals across personnel, appointments, and units, and a raw submission approval-path module for contributors and committees.',
+      'Built a Faculty Service Record (FSR) module inside CFNR Legacy computing workload units across published research, course workload, and institutional contributions.',
+    ],
+    stackTags: [
+      'Laravel',
+      'Filament',
+      'PostgreSQL',
+      'MySQL',
+      'Kafka',
+      'RustFS',
+      'Docker',
+      'SMTP',
+      'Git',
+    ],
+  },
+  {
+    date: 'Aug 2026 — Sep 2026',
+    role: 'Full-Stack Developer',
+    positionType: 'Internship',
+    title: 'Reservation Platform',
+    client: 'CertiCode',
+    orderedList: [
+      'Built a reservation system featuring asynchronous email message queues, JWT authentication, and Google OAuth sign-in.',
+      'Designed the high-level system architecture, including relational database schemas, REST APIs, and end-to-end user workflows.',
+    ],
+    stackTags: ['Laravel', 'ReactJS', 'MySQL', 'Google OAuth', 'SMTP'],
+  },
+  {
+    date: 'Mar 2026 — May 2026',
+    role: 'Full-Stack Developer',
+    positionType: 'Internship',
+    title: 'Training Management System',
+    client:
+      'Department of Information and Communications Technology (DICT) — CALABARZON',
+    orderedList: [
+      'Collaborated with fellow interns to develop a full-stack Training Management System for DICT, leading backend engineering and API testing.',
+      'Designed the relational database schema and developed REST API endpoints for course management and staff registration workflows.',
+      'Engineered 90% of the admin panel client and server layers, including staff management, course management, JWT authentication, and audit logging.',
+    ],
+    stackTags: [
+      'ReactJS',
+      'Flask',
+      'PostgreSQL',
+      'Python',
+      'SQLAlchemy',
+      'Axios',
+      'Postman',
+      'Git',
+    ],
+  },
+  {
+    date: 'Jan 2025 — Jan 2026',
+    role: 'Lead Developer',
+    positionType: 'Capstone Project',
+    title: 'KidDoReads',
+    client: 'Colegio de San Juan de Letran Calamba — Basic Education Department',
+    orderedList: [
+      'Designed the complete system architecture, database schema, REST APIs, diagrams, and core learning workflows.',
+      'Developed a role-based literacy platform actively used by 60 students, 1 teacher, and 1 assistant principal.',
+      'Integrated OpenAI API for an educator chatbot assistant and Speechgen.io text-to-speech for student pronunciation activities.',
+      'Deployed and maintained the production platform on DigitalOcean for 5 weeks with stable performance and active daily usage.',
+    ],
+    stackTags: [
+      'Python',
+      'Flask',
+      'MySQL',
+      'Redis',
+      'OpenAI',
+      'JavaScript',
+      'DigitalOcean',
+      'Git',
+    ],
+  },
+];

@@ -1,14 +1,23 @@
-import { IconProps } from "../assets/constants/languages.ts";
+import { IconProps } from '../assets/constants/languages';
 
-export default function LanguageIcon({icon: Icon, iconLanguage} : IconProps){
-    return (
-        <div className="">
-            <div className="p-6 group bg-transparent rounded-md relative ">
-                <Icon className="text-7xl text-white group-hover:blur-xs group-hover:scale-75 group-hover:text-gray-hover-1 duration-100 max-md:text-6xl" />
-                <div className="hidden absolute justify-center items-center h-full w-full bg-black/30 inset-0 group-hover:flex duration-100 rounded-lg">
-                    <span className="text-[0.875rem] text-wrap text-center p-10 font-bold text-white duration-100 font-mono sm:text-base">{iconLanguage}</span>
-                </div>
-            </div>
-        </div>
-    )
+export default function LanguageIcon({
+  icon: Icon,
+  iconLanguage,
+  category,
+}: IconProps) {
+  return (
+    <div className="group flex items-center gap-3 rounded-xl border border-hairline bg-surface px-3.5 py-3 transition-colors duration-200 hover:border-accent-border hover:bg-elevated/60">
+      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-elevated text-ink-secondary transition-colors duration-200 group-hover:border-accent-border group-hover:text-accent">
+        <Icon className="h-4 w-4" />
+      </span>
+      <div className="min-w-0">
+        <p className="truncate font-display text-sm font-medium text-ink">
+          {iconLanguage}
+        </p>
+        <p className="truncate font-mono text-[10px] text-ink-muted">
+          {category === 'Infrastructure & Tools' ? 'Infra & Tools' : category}
+        </p>
+      </div>
+    </div>
+  );
 }

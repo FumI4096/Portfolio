@@ -1,20 +1,46 @@
-import { CertificateProps } from "../assets/constants/certificates.ts";
-import { FiArrowUpRight } from "react-icons/fi";
+import { ArrowUpRight } from 'lucide-react';
+import { CertificateProps } from '../assets/constants/certificates';
+import { SpotlightCard } from './MotionPrimitives';
 
-export default function CertificateCard({title, picture, issued, link} : CertificateProps){
-    return (
-        <li >
-            <a href={link} target="_blank" rel="noopener" className="h-full group w-full bg-primary-gray-2 p-7 flex flex-col gap-7 shadow-inset-custom-1 text-white hover:-translate-y-5 transition-all duration-300 cursor-pointer max-md:h-auto">
-                <div className="h-auto w-full flex gap-10 max-md:flex-col max-md:h-full max-md:gap-4 max-md:items-center relative">
-                    <img src={picture} alt={title} className="h-40 float-left drop-shadow-lg max-2xl:h-32 max-[1460px]:h-36 max-md:h-40"/>
-                    <div className=" w-full h-full flex flex-col justify-center">
-                        <p className="font-poppins-semibold text-xl max-2xl:text-lg max-md:text-center max-md:text-[1.05rem]">{title}</p>
-                        <p className="font-mono max-2xl:text-base max-md:text-center max-md:text-[14px]">{issued}</p>
-                    </div>
-                    <FiArrowUpRight className="absolute top-0 right-0 text-2xl transition-transform group-hover:block hidden"/>
+export default function CertificateCard({
+  title,
+  issuer,
+  picture,
+  issued,
+  link,
+}: CertificateProps) {
+  return (
+    <SpotlightCard className="group h-full">
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex h-full items-center gap-4 p-4 sm:gap-5 sm:p-5"
+      >
+        {/* Uniform Badge Well */}
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-hairline bg-elevated p-2.5 sm:h-18 sm:w-18">
+          <img
+            src={picture}
+            alt={`${issuer} — ${title}`}
+            loading="lazy"
+            className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+        </div>
 
-                </div>
-            </a>
-        </li>
-    )
+        {/* Metadata */}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-ink-muted">
+            <span className="text-accent">{issuer}</span>
+            <span>·</span>
+            <span>{issued}</span>
+          </div>
+          <h3 className="mt-1 line-clamp-2 font-display text-sm font-semibold text-ink transition-colors group-hover:text-accent sm:text-base">
+            {title}
+          </h3>
+        </div>
+
+        <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+      </a>
+    </SpotlightCard>
+  );
 }

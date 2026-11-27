@@ -1,65 +1,170 @@
-import { TypeAnimation } from 'react-type-animation';
-import { useState } from 'react'
-import Icon from '../assets/images/icon.png';
-import { FaFacebook, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
-import Stack from './Stack';
-import ResumeModal from '../components/ResumeModal'
+import { ArrowDownRight, FileText } from 'lucide-react';
+import { FaFacebook, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import PipelineInspector from '../components/PipelineInspector';
+import { FadeUp, MaskReveal } from '../components/MotionPrimitives';
 
-function DevTypeAnimation(textOne: string, textTwo: string, textThree: string) {
-    return (
-        <TypeAnimation
-            sequence={[
-                textOne,
-                2000,
-                textTwo,
-                2000,
-                textThree,
-                2000
-            ]}
-            wrapper="span"
-            speed={20}
-            repeat={Infinity}
-            className="font-mono font-bold text-[1.27rem] text-white text-center max-xl:text-[1.12rem] max-sm:text-[1rem] max-md:my-4"
-        />
-    )
+interface HomeProps {
+  onOpenResume: () => void;
+  onOpenPalette: () => void;
 }
 
-export default function Home(){
-    const[openResume, setOpenResume] = useState(false)
+const SOCIALS = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/FumI4096',
+    icon: FaGithub,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/',
+    icon: FaLinkedin,
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/mimon.maiquez/',
+    icon: FaFacebook,
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/se1_mon/',
+    icon: FaInstagram,
+  },
+];
 
-    return(
-        <header id='home' className="animate-fade-in-up max-w-[1700px] mx-auto scroll-smooth h-auto flex bg-background px-14rem py-10rem flex-col gap-[8rem] max-xl:py-6rem max-xl:px-8rem max-lg:h-auto max-md:gap-14 max-sm:px-[4.5rem] max-xs:py-[1.5rem] max-xs:px-[1.5rem]">
-            <section className='w-full flex justify-between max-lg:flex-col max-lg:gap-14'>
-                <div className='flex h-auto'>
-                    <img src={Icon} alt="logo" className='h-8 sm:h-10'/>
-                </div>
-                <article className='flex gap-14 justify-end max-lg:gap-10 text-3xl max-lg:justify-between xs:text-4xl'>
-                    <a href="https://www.facebook.com/mimon.maiquez/" rel="noopener" target="_blank" className="w-auto h-auto">
-                        <FaFacebook className="text-white cursor-pointer" />
-                    </a>
-                    <a href="https://github.com/FumI4096" rel="noopener" target="_blank" className="w-auto h-auto">
-                        <FaGithub className="text-white cursor-pointer" />
-                    </a>
-                    <a href="https://www.instagram.com/se1_mon/" rel="noopener" target="_blank" className="w-auto h-auto">
-                        <FaInstagram className="text-white cursor-pointer" />
-                    </a>
-                    <a href="https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/" rel="noopener" target="_blank" className="w-auto h-auto">
-                        <FaLinkedin className="text-white cursor-pointer" />
-                    </a>
-                </article>
-            </section>
-            <section className='basis-full flex items-center gap-12 max-lg:flex-col-reverse'>
-                <div className='basis-full flex flex-col gap-4 animate-fade-in-down items-center justify-center'>
-                    <span className='font-poppins-semibold text-white text-lg sm:text-xl'>Hello I am</span>
-                    <span className='font-anton-regular text-7xl text-center text-white secondary-blue-2 max-lg:text-center max-md:text-[4.2rem] max-sm:text-[3.80rem] text-shadow-name/40'>Seimon Elias S. Maiquez</span>
-                    {DevTypeAnimation("Full Stack Developer", "Junior Software Engineer", "Calauan, Laguna, Philippines")}
-                    <span className='font-poppins-light text-secondary-blue-2 text-[1.15rem] text-center max-2xl:mb-7 max-xl:text-[1.10rem] max-sm:text-[0.9rem]'>I have participated in technology-related curricular activities that focus on building technical and efficient applications, honing my skills in emerging technologies, server-side programming, and database management.</span>
-                    <button onClick={() => setOpenResume(true)} className='h-auto w-auto px-10 py-3 bg-white rounded-4xl font-mono font-bold cursor-pointer text-sm shadow-lg md:text-md hover:bg-white/85'>View my Resume</button>
-                </div>
-            </section>
-            <Stack />
+const METRICS = [
+  {
+    label: 'Current Role',
+    value: 'UPLB DIC · Programmer',
+    detail: 'CFNR Legacy, UPLB CLS & kafka-logger',
+  },
+  {
+    label: 'Shipped Systems',
+    value: '08 Projects',
+    detail: 'Enterprise MIS, SDKs & Full-Stack',
+  },
+  {
+    label: 'Verified Credentials',
+    value: '08 Certifications',
+    detail: 'Certiport, Cisco & System Design',
+  },
+];
 
-            <ResumeModal isOpen={openResume} onClose={() => setOpenResume(false)} />
-        </header>
-    )
+export default function Home({ onOpenResume, onOpenPalette }: HomeProps) {
+  const scrollToProjects = () => {
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <section id="home" className="relative pt-14 pb-20 sm:pt-20 sm:pb-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+          {/* Editorial Intro Column */}
+          <div className="flex flex-col">
+            <h1 className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
+              <MaskReveal delay={0.08}>Seimon Elias</MaskReveal>
+              <MaskReveal delay={0.16}>
+                Maiquez<span className="text-accent">.</span>
+              </MaskReveal>
+            </h1>
+
+            <FadeUp immediate delay={0.24}>
+              <p className="mt-4 font-mono text-xs text-ink-muted sm:text-sm">
+                Full-Stack Software Engineer · Calauan, Laguna, Philippines
+              </p>
+            </FadeUp>
+
+            <FadeUp immediate delay={0.3}>
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+                I engineer reliable full-stack applications and event-driven backends—from
+                building Kafka payload pipelines, RustFS file ingestion, and institutional
+                MIS platforms at{' '}
+                <span className="font-medium text-ink">UPLB DIC</span> to shipping AI-assisted
+                web and mobile tools.
+              </p>
+            </FadeUp>
+
+            {/* Primary Actions */}
+            <FadeUp immediate delay={0.36}>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={scrollToProjects}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-ink px-4 py-2.5 font-mono text-xs font-medium text-canvas transition-opacity hover:opacity-85"
+                >
+                  <span>Explore Projects</span>
+                  <ArrowDownRight className="h-3.5 w-3.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-hairline bg-surface px-4 py-2.5 font-mono text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-elevated"
+                >
+                  <FileText className="h-3.5 w-3.5 text-accent" />
+                  <span>View Resume</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onOpenPalette}
+                  className="hidden cursor-pointer items-center gap-1.5 px-2 py-2 font-mono text-[11px] text-ink-muted transition-colors hover:text-ink sm:inline-flex"
+                >
+                  <span>Press</span>
+                  <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5 text-[10px] text-ink-secondary">
+                    ⌘K
+                  </kbd>
+                </button>
+              </div>
+            </FadeUp>
+
+            {/* Social Links */}
+            <FadeUp immediate delay={0.42}>
+              <div className="mt-8 flex items-center gap-4 border-t border-hairline pt-6">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                  Links
+                </span>
+                <div className="flex items-center gap-2">
+                  {SOCIALS.map(({ label, href, icon: Icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      title={label}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface text-ink-secondary transition-colors hover:border-accent-border hover:text-accent"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </FadeUp>
+          </div>
+
+          {/* Signature Interactive Centerpiece */}
+          <FadeUp immediate delay={0.2}>
+            <PipelineInspector />
+          </FadeUp>
+        </div>
+
+        {/* Hairline Engineering Snapshot Strip */}
+        <FadeUp immediate delay={0.45}>
+          <div className="mt-14 grid grid-cols-1 divide-y divide-hairline overflow-hidden rounded-xl border border-hairline bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {METRICS.map((item) => (
+              <div key={item.label} className="px-5 py-4">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                  {item.label}
+                </p>
+                <p className="mt-1 font-display text-base font-semibold text-ink">
+                  {item.value}
+                </p>
+                <p className="mt-0.5 text-xs text-ink-secondary">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </FadeUp>
+      </div>
+    </section>
+  );
 }

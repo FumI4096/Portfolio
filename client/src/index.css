@@ -1,134 +1,119 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --font-poppins-semibold: Poppins-SemiBold, sans-serif;
-  --font-poppins-medium: Poppins-Medium, sans-serif;
-  --font-poppins-light: Poppins-Light, sans-serif;
-  --font-anton-regular: Anton-Regular, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --breakpoint-840: 52.5rem;
-
-  --color-background: #1e2b33;
-
-  --color-primary-gray-1: #45525a;
-  --color-primary-gray-2: #2c3a42;
-  --color-primary-gray-3: #aaaaaa;
-  --color-primary-gray-4: #020202;
-  --color-secondary-blue-1: #4492f8;
-  --color-secondary-blue-2: #80cff6;
-  --color-gray-hover-1: #d7d7d7;
-
-  --spacing-1000: 1000px;
-  --spacing-14rem: 14rem;
-  --spacing-10rem: 10rem;
-
-  --spacing-8rem: 8rem;
-  --spacing-6rem: 6rem; 
-
-  --animate-nav-display: displayNavText 0.1s ease-in-out 1 forwards;
-  --animate-float-one: float 1.5s ease-in-out alternate infinite;
-  --animate-float-two: float 2s ease-in-out alternate infinite;
-  --animate-fade-in-up: fadeInUp 1.2s ease-out 1 forwards;
-  --animate-fade-in-down: fadeInDown 1.2s ease-out 1 forwards;
-
-  --shadow-inset-custom-1: 5px 5px 20px 10px rgba(0, 0, 0, 0.12) inset,
-    -5px -5px 20px 10px rgba(0, 0, 0, 0.12) inset, 12px 12px 0px 0px #2c3a42;
-
-  --shadow-custom-1: 10px 10px 0px 0px var(--color-background);
-  --shadow-custom-2: 15px 15px 0px 0px var(--color-background);
-  --text-shadow-name: 9px 9px 0px black;
-
-  --breakpoint-xs: 30rem;
-
-  @keyframes float {
-    0% {
-      transform: translateY(-7%);
-    }
-    100% {
-      transform: translateY(0%);
-    }
-  }
-
-  @keyframes displayNavText {
-    0%{
-      opacity: 50%;
-      transform: translateX(0%);
-    }
-    100%{
-      opacity: 100%;
-      transform: translateX(7%);
-    }
-  }
-
-  @keyframes fadeInUp {
-    0% {
-      opacity: 0;
-      transform: translateY(-20px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fadeInDown {
-    0% {
-      opacity: 0;
-      transform: translateY(60px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
 }
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+:root {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --border-hairline: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.18);
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.10);
+  --accent-border: rgba(2, 132, 199, 0.30);
+  --blueprint-dot: rgba(9, 9, 11, 0.12);
+  color-scheme: light;
+}
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
+.dark {
+  --bg-canvas: #09090b;
+  --bg-surface: #111115;
+  --bg-elevated: #18181d;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-border: rgba(56, 189, 248, 0.30);
+  --blueprint-dot: rgba(255, 255, 255, 0.10);
+  color-scheme: dark;
+}
+
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
   }
 }
 
-@font-face {
-    font-family: "Poppins-SemiBold";
-    src: url('./assets/fonts/Poppins-SemiBold.ttf') format("woff2");
+.bg-blueprint-grid {
+  background-image: radial-gradient(var(--blueprint-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-@font-face {
-    font-family: "Poppins-Medium";
-    src: url('./assets/fonts/Poppins-Medium.ttf') format("woff2");
+/* Slim custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
 }
 
-@font-face {
-    font-family: "Poppins-Light";
-    src: url('./assets/fonts/Poppins-Light.ttf') format("woff2");
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-@font-face {
-    font-family: "Anton-Regular";
-    src: url('./assets/fonts/Anton-Regular.ttf') format("woff2");
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Toastify minimal override */
+.Toastify__toast {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
 }
 
 .Toastify__progress-bar--success {
-  @apply bg-secondary-blue-1;
+  background: var(--accent) !important;
 }
 
 .Toastify__progress-bar--error {
-  @apply bg-red-500;
-}
-
-body, html{
-  background-color: var(--color-background);
+  background: #ef4444 !important;
 }

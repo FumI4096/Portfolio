@@ -1,88 +1,130 @@
-import { FaTimes, FaDownload } from "react-icons/fa";
-import { createPortal } from "react-dom";
+import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Download, ExternalLink, FileText, X } from 'lucide-react';
 import ResumePDF from '../assets/files/MAIQUEZ-RESUME-ATS.pdf';
+import { EDITORIAL_EASE } from './MotionPrimitives';
 
 interface ResumeModalProps {
-    isOpen: boolean;
-    onClose: () => void;
+  isOpen: boolean;
+  onClose: () => void;
 }
 
 export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
-    if (!isOpen) return null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
-    return createPortal(
-        <div
-            className="fixed inset-0 z-[9999] w-full h-full flex items-center justify-center bg-black/70 backdrop-blur-sm px-4"
-            onClick={onClose}
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="fixed inset-0 z-[98] flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Resume Preview"
         >
-            <div
-                className="bg-primary-gray-2 rounded-2xl w-full max-w-4xl h-[85vh] flex flex-col overflow-hidden"
-                onClick={(e) => e.stopPropagation()}
-            >
-                {/* Header */}
-                <div className="flex items-center justify-between px-4 py-4 border-b border-white/10">
-                    <span className="font-poppins-semibold text-white text-xl">My Resume</span>
-                    <button
-                        onClick={onClose}
-                        className="text-white text-2xl hover:opacity-70 transition cursor-pointer"
-                        aria-label="Close resume modal"
-                    >
-                        <FaTimes />
-                    </button>
-                </div>
-
-                {/* Laptop/Desktop View */}
-                <div className="hidden md:flex flex-1 bg-white">
-                    <iframe
-                        src={ResumePDF}
-                        title="Resume"
-                        className="w-full h-full"
-                    />
-                </div>
-
-                {/* Mobile View */}
-                <div className="flex md:hidden flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
-                    <div className="text-6xl">📄</div>
-                    <div>
-                        <p className="font-poppins-semibold text-white text-lg mb-1">Resume Preview</p>
-                        <p className="font-poppins-light text-primary-gray-3 text-sm">
-                            PDF preview isn't supported on mobile browsers.
-                            You can open or download it directly.
-                        </p>
-                    </div>
-                    <div className="flex flex-col w-full gap-3">
-                        <a
-                            href={ResumePDF}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-secondary-blue-1 rounded-xl font-poppins-medium text-sm text-white hover:opacity-90 transition"
-                        >
-                            Open Resume
-                        </a>
-                        <a
-                            href={ResumePDF}
-                            download
-                            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-white rounded-xl font-poppins-medium text-sm hover:opacity-90 transition"
-                        >
-                            <FaDownload className="text-sm" />
-                            Download
-                        </a>
-                    </div>
-                </div>
-
-                {/* Footer: download button (desktop only) */}
-                <div className="hidden md:flex items-center justify-end px-4 py-4 border-t border-white/10">
-                    <a
-                        href={ResumePDF}
-                        download
-                        className="flex items-center justify-center gap-2 px-4 py-2 bg-white rounded-4xl font-poppins-medium text-sm hover:opacity-90 transition"
-                    >
-                        <FaDownload className="text-sm" />
-                        Download
-                    </a>
-                </div>
+          <motion.div
+            className="flex h-[86vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-hairline-strong bg-surface shadow-2xl"
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-hairline px-5 py-3.5">
+              <div className="flex items-center gap-2.5">
+                <FileText className="h-4 w-4 text-accent" />
+                <span className="font-display text-sm font-semibold text-ink">
+                  MAIQUEZ-RESUME-ATS.pdf
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={ResumePDF}
+                  download="MAIQUEZ-RESUME-ATS.pdf"
+                  className="hidden items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 font-mono text-xs font-medium text-canvas transition-opacity hover:opacity-85 md:inline-flex"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="cursor-pointer rounded-lg border border-hairline p-1.5 text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
+                  aria-label="Close resume modal"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
-        </div>,
-        document.body
-    );
+
+            {/* Desktop Preview */}
+            <div className="hidden flex-1 bg-canvas md:flex">
+              <iframe
+                src={ResumePDF}
+                title="Seimon Elias Maiquez Resume"
+                className="h-full w-full"
+              />
+            </div>
+
+            {/* Mobile Fallback */}
+            <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 text-center md:hidden">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-hairline bg-elevated text-accent">
+                <FileText className="h-6 w-6" />
+              </div>
+              <div>
+                <p className="font-display text-lg font-semibold text-ink">
+                  Resume PDF Ready
+                </p>
+                <p className="mt-1 max-w-xs text-xs leading-relaxed text-ink-secondary">
+                  Inline PDF rendering is limited on mobile browsers. Open in a new tab or
+                  download directly below.
+                </p>
+              </div>
+              <div className="flex w-full max-w-xs flex-col gap-2.5">
+                <a
+                  href={ResumePDF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2.5 font-mono text-xs font-medium text-canvas transition-opacity hover:opacity-85"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span>Open Resume</span>
+                </a>
+                <a
+                  href={ResumePDF}
+                  download="MAIQUEZ-RESUME-ATS.pdf"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-hairline bg-elevated px-4 py-2.5 font-mono text-xs font-medium text-ink transition-colors hover:border-hairline-strong"
+                >
+                  <Download className="h-3.5 w-3.5 text-accent" />
+                  <span>Download PDF</span>
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
+  );
 }

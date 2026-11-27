@@ -1,45 +1,74 @@
-import Icon from '../assets/images/icon.png';
-import { FaFacebook, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { Command } from 'lucide-react';
+import { FaFacebook, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import BrandMark from '../components/BrandMark';
 
-export default function Footer(){
-    return(
-        <footer className="max-w-[1700px] mx-auto h-1000 flex flex-col bg-background p-14rem justify-center max-xl:py-6rem max-xl:px-8rem max-md:px-[4.5rem] max-840:gap-6 max-md:h-auto max-xs:px-[2.5rem]">
-            <section className="flex justify-between max-840:flex-col max-840:gap-20">
-                <article className="flex flex-col basis-full h-72">
-                    <div className='mb-12'>
-                        <img src={Icon} alt="" className='h-8 sm:h-10'/>
-                    </div>
+interface FooterProps {
+  onOpenPalette: () => void;
+}
 
-                    <p className='font-mono text-white text-sm leading-6 md:text-md md:leading-7'>I’m a <span className='font-bold underline'>full-stack developer and junior software engineer</span> based in <span className='font-bold underline'>Calauan, Laguna, Philippines</span>. I have participated in technology-related curricular activities that focus on building technical and efficient applications, honing my skills in emerging technologies, server-side programming, and database management.
-                    </p>
-                </article>
-                <ul className="flex basis-full justify-end h-72 gap-16 text-3xl list-none md:text-4xl max-lg:gap-11 max-840:gap-0 max-840:justify-around">
-                    <li className='w-auto h-auto'>
-                        <a href="https://www.facebook.com/mimon.maiquez/" rel="noopener" target="_blank" className="w-auto h-auto">
-                            <FaFacebook className="text-white cursor-pointer" />
-                        </a>
-                    </li>
-                    <li className='w-auto h-auto'>
-                        <a href="https://github.com/FumI4096" rel="noopener" target="_blank" className="w-auto h-auto">
-                            <FaGithub className="text-white cursor-pointer" />
-                        </a>
-                    </li>
-                    <li className='w-auto h-auto'>
-                        <a href="https://www.instagram.com/se1_mon/" rel="noopener" target="_blank" className="w-auto h-auto">
-                            <FaInstagram className="text-white cursor-pointer" />
-                        </a>
-                    </li>
-                    <li className='w-auto h-auto'>
-                        <a href="https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/" rel="noopener" target="_blank" className="w-auto h-auto">
-                            <FaLinkedin className="text-white cursor-pointer" />
-                        </a>
-                    </li>
-                </ul>
-            </section>
-            <section>
-                <hr className="mb-1" />
-                <p className="text-center text-white font-poppins-light max-md:text-sm">&#169; 2026 Mimon. All rights reserved.</p>
-            </section>
-        </footer>
-    )
+const SOCIALS = [
+  { label: 'GitHub', href: 'https://github.com/FumI4096', icon: FaGithub },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/',
+    icon: FaLinkedin,
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/mimon.maiquez/',
+    icon: FaFacebook,
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/se1_mon/',
+    icon: FaInstagram,
+  },
+];
+
+export default function Footer({ onOpenPalette }: FooterProps) {
+  return (
+    <footer className="border-t border-hairline bg-canvas py-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center gap-3">
+            <BrandMark />
+            <span className="h-3 w-px bg-hairline-strong" />
+            <span className="font-mono text-xs text-ink-secondary">
+              Seimon Elias S. Maiquez
+            </span>
+          </div>
+          <p className="font-mono text-[11px] text-ink-muted">
+            © 2026 Mimon. All rights reserved.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 font-mono text-[11px] text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
+          >
+            <Command className="h-3 w-3 text-accent" />
+            <span>Command Palette</span>
+            <kbd className="rounded bg-elevated px-1 text-[10px] text-ink-muted">⌘K</kbd>
+          </button>
+
+          <div className="flex items-center gap-1.5">
+            {SOCIALS.map(({ label, href, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-hairline bg-surface text-ink-secondary transition-colors hover:border-accent-border hover:text-accent"
+              >
+                <Icon className="h-3.5 w-3.5" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 }
