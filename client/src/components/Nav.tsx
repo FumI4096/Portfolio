@@ -95,9 +95,9 @@ export default function Nav({ onOpenPalette }: NavProps) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-canvas/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         {/* Identity + Live Section Path */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2.5">
           <button
             type="button"
             onClick={() => scrollToSection('home')}
@@ -107,10 +107,10 @@ export default function Nav({ onOpenPalette }: NavProps) {
             <BrandMark />
           </button>
           <div
-            className="hidden items-center gap-1 overflow-hidden font-mono text-[11px] text-ink-muted sm:flex"
+            className="hidden max-w-[130px] items-center gap-1 overflow-hidden font-mono text-[11px] text-ink-muted sm:flex"
             aria-live="polite"
           >
-            <span className="text-accent">~/</span>
+            <span className="shrink-0 text-accent">~/</span>
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={activeSection}
@@ -118,7 +118,7 @@ export default function Nav({ onOpenPalette }: NavProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-                className="text-ink-secondary"
+                className="truncate text-ink-secondary"
               >
                 {activeSection}
               </motion.span>
@@ -127,7 +127,7 @@ export default function Nav({ onOpenPalette }: NavProps) {
         </div>
 
         {/* Desktop Links */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Primary">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -135,7 +135,7 @@ export default function Nav({ onOpenPalette }: NavProps) {
                 key={link.id}
                 type="button"
                 onClick={() => scrollToSection(link.id)}
-                className={`relative cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`relative cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors xl:px-3 ${
                   isActive
                     ? 'text-ink'
                     : 'text-ink-secondary hover:text-ink'
@@ -146,7 +146,7 @@ export default function Nav({ onOpenPalette }: NavProps) {
                   <motion.span
                     layoutId="nav-active-indicator"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-x-3 -bottom-[17px] h-[2px] rounded-full bg-accent"
+                    className="absolute inset-x-2.5 -bottom-[17px] h-[2px] rounded-full bg-accent xl:inset-x-3"
                   />
                 )}
               </button>
@@ -155,7 +155,7 @@ export default function Nav({ onOpenPalette }: NavProps) {
         </nav>
 
         {/* Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={onOpenPalette}
@@ -195,7 +195,7 @@ export default function Nav({ onOpenPalette }: NavProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-hairline bg-surface text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink md:hidden"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-hairline bg-surface text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink lg:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -204,7 +204,7 @@ export default function Nav({ onOpenPalette }: NavProps) {
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Mobile & Tablet Dropdown */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
@@ -212,7 +212,7 @@ export default function Nav({ onOpenPalette }: NavProps) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-            className="overflow-hidden border-t border-hairline bg-surface md:hidden"
+            className="overflow-hidden border-t border-hairline bg-surface lg:hidden"
             aria-label="Mobile Navigation"
           >
             <div className="flex flex-col gap-1 px-5 py-3">
