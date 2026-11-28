@@ -12,7 +12,7 @@ export interface ExperienceProps {
 export const experiences: ExperienceProps[] = [
   {
     date: 'Sep 2026 — Present',
-    role: 'Full-Stack Developer (Programmer)',
+    role: 'Junior Software Engineer (Programmer)',
     positionType: 'Contract',
     title: 'CFNR Legacy & UPLB CLS',
     client:

@@ -69,7 +69,7 @@ export default function Home({ onOpenResume, onOpenPalette }: HomeProps) {
 
             <FadeUp immediate delay={0.24}>
               <p className="mt-4 font-mono text-xs text-ink-muted sm:text-sm">
-                Full-Stack Software Engineer · Calauan, Laguna, Philippines
+                Junior Software Engineer (Programmer) · Calauan, Laguna, Philippines
               </p>
             </FadeUp>
 
