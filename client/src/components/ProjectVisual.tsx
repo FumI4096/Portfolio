@@ -25,30 +25,30 @@ export default function ProjectVisual({ type }: ProjectVisualProps) {
         <p className="mt-2">
           <span className="text-accent">KafkaLogger</span>
           <span className="text-ink-muted">::</span>
-          <span className="text-ink">topic</span>
+          <span className="text-ink">event</span>
           <span className="text-ink-muted">(</span>
-          <span className="text-accent">&apos;uplb.central.logs&apos;</span>
+          <span className="text-accent">&apos;FSR_CERTIFIED&apos;</span>
           <span className="text-ink-muted">)</span>
         </p>
         <p className="pl-3">
           <span className="text-ink-muted">-&gt;</span>
-          <span className="text-ink">service</span>
+          <span className="text-ink">message</span>
           <span className="text-ink-muted">(</span>
-          <span className="text-accent">&apos;cfnr-legacy&apos;</span>
+          <span className="text-ink-secondary">&apos;Workload approved&apos;</span>
           <span className="text-ink-muted">)</span>
         </p>
         <p className="pl-3">
           <span className="text-ink-muted">-&gt;</span>
-          <span className="text-ink">validate</span>
+          <span className="text-ink">info</span>
           <span className="text-ink-muted">()-&gt;</span>
-          <span className="text-ink">build</span>
+          <span className="text-ink">send</span>
           <span className="text-ink-muted">();</span>
         </p>
       </div>
 
       <div className="flex items-center justify-between text-[9px] text-ink-muted">
         <span>PAYLOAD BUILDER &amp; SCHEMA VALIDATOR</span>
-        <span className="text-accent">PUBLIC</span>
+        <span className="text-accent">MIT · COMPOSER</span>
       </div>
     </div>
   );

@@ -1,19 +1,22 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import Nav from './components/Nav';
-import CommandPalette from './components/CommandPalette';
-import ProjectDrawer from './components/ProjectDrawer';
-import ResumeModal from './components/ResumeModal';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
+import Contributions from './pages/Contributions';
 import Experience from './pages/Experience';
 import Stack from './pages/Stack';
 import Certificates from './pages/Certificates';
 import Contacts from './pages/Contacts';
 import Footer from './pages/Footer';
 import { ProjectProps } from './assets/constants/projects';
+
+const KafkaLoggerSandbox = lazy(() => import('./components/KafkaLoggerSandbox'));
+const CommandPalette = lazy(() => import('./components/CommandPalette'));
+const ProjectDrawer = lazy(() => import('./components/ProjectDrawer'));
+const ResumeModal = lazy(() => import('./components/ResumeModal'));
 
 function MainHome() {
   const [selectedProject, setSelectedProject] = useState<ProjectProps | null>(null);
@@ -31,6 +34,13 @@ function MainHome() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const scrollToSandbox = () => {
+    setSelectedProject(null);
+    window.setTimeout(() => {
+      document.getElementById('sdk')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+  };
+
   return (
     <div className="min-h-screen bg-canvas text-ink">
       <Nav onOpenPalette={() => setIsPaletteOpen(true)} />
@@ -41,6 +51,18 @@ function MainHome() {
           onOpenPalette={() => setIsPaletteOpen(true)}
         />
         <Projects onSelectProject={setSelectedProject} />
+        <Suspense
+          fallback={
+            <section id="sdk" className="border-t border-hairline py-20 sm:py-24">
+              <div className="mx-auto max-w-6xl px-5 sm:px-8">
+                <div className="h-[440px] animate-pulse rounded-2xl border border-hairline bg-surface" />
+              </div>
+            </section>
+          }
+        >
+          <KafkaLoggerSandbox />
+        </Suspense>
+        <Contributions />
         <Experience />
         <Stack />
         <Certificates />
@@ -49,22 +71,35 @@ function MainHome() {
 
       <Footer onOpenPalette={() => setIsPaletteOpen(true)} />
 
-      <ProjectDrawer
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      <Suspense fallback={null}>
+        {selectedProject && (
+          <ProjectDrawer
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+            onOpenSandbox={scrollToSandbox}
+          />
+        )}
+      </Suspense>
 
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+      <Suspense fallback={null}>
+        {isResumeOpen && (
+          <ResumeModal
+            isOpen={isResumeOpen}
+            onClose={() => setIsResumeOpen(false)}
+          />
+        )}
+      </Suspense>
 
-      <CommandPalette
-        isOpen={isPaletteOpen}
-        onClose={() => setIsPaletteOpen(false)}
-        onSelectProject={(project) => setSelectedProject(project)}
-        onOpenResume={() => setIsResumeOpen(true)}
-      />
+      <Suspense fallback={null}>
+        {isPaletteOpen && (
+          <CommandPalette
+            isOpen={isPaletteOpen}
+            onClose={() => setIsPaletteOpen(false)}
+            onSelectProject={(project) => setSelectedProject(project)}
+            onOpenResume={() => setIsResumeOpen(true)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

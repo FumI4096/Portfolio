@@ -79,7 +79,7 @@ export const projects: ProjectProps[] = [
     highlights: [
       'Built Kafka-filtered data retrieval flows syncing personnel, appointments, and academic units seamlessly',
       'Designed a raw submission approval-path module supporting multi-level review across contributors and committees',
-      'Engineered the Faculty Service Record (FSR) module computing unit credits across published research, course workload, and institutional service',
+      'Engineered Faculty Service Record (FSR) and REPS Service Record (RSR) modules computing unit credits across published research, course workload, and institutional contributions',
       'Built with Laravel, Filament, PostgreSQL, and Dockerized local/production workflows',
     ],
     stack: [
@@ -107,9 +107,9 @@ export const projects: ProjectProps[] = [
     overview:
       'Core institutional observability and audit logging infrastructure developed for UPLB Digital Innovation Center. Standardizes how distributed university applications emit, transport, validate, and retain structured activity logs through an event-driven Kafka backbone.',
     highlights: [
-      'Unified centralized message handling across independent UPLB information systems via Apache Kafka topics',
-      'Enforced consistent structured log contracts with hot indexed querying and long-term cold storage archival',
-      'Integrated seamlessly with the companion kafka-logger SDK to eliminate boilerplate across producer services',
+      'Event-driven Kafka ingestion pipeline collecting structured logs across UPLB applications via the mimon/kafka-logger SDK',
+      'Implemented micro-batch ingestion and database partitioning for high-throughput query and storage optimization',
+      'Built a monthly Parquet export module preserving cold-storage audit archives in RustFS object storage',
     ],
     stack: [
       { icon: SiApachekafka, label: 'Apache Kafka' },

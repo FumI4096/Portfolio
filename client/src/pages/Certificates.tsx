@@ -8,7 +8,7 @@ export default function Certificates() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <FadeUp>
           <p className="font-mono text-xs uppercase tracking-widest text-accent">
-            04 / Verified Credentials
+            05 / Verified Credentials
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             Certifications

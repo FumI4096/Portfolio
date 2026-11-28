@@ -9,9 +9,14 @@ import ProjectVisual from './ProjectVisual';
 interface ProjectDrawerProps {
   project: ProjectProps | null;
   onClose: () => void;
+  onOpenSandbox?: () => void;
 }
 
-export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
+export default function ProjectDrawer({
+  project,
+  onClose,
+  onOpenSandbox,
+}: ProjectDrawerProps) {
   const [copiedCmd, setCopiedCmd] = useState(false);
 
   useEffect(() => {
@@ -127,9 +132,21 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
               {/* Install Command (if published package/SDK) */}
               {project.installCommand && (
                 <div className="mt-6">
-                  <h4 className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                    Install Package
-                  </h4>
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                      Install Package
+                    </h4>
+                    {project.id === 'kafka-logger' && onOpenSandbox && (
+                      <button
+                        type="button"
+                        onClick={onOpenSandbox}
+                        className="inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] text-accent transition-opacity hover:opacity-80"
+                      >
+                        <span>Try Live Sandbox</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                      </button>
+                    )}
+                  </div>
                   <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 font-mono text-xs">
                     <div className="flex min-w-0 items-center gap-2">
                       <Terminal className="h-3.5 w-3.5 shrink-0 text-accent" />

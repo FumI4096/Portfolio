@@ -11,6 +11,7 @@ interface NavProps {
 
 const NAV_LINKS = [
   { id: 'projects', label: 'Projects' },
+  { id: 'contributions', label: 'Contributions' },
   { id: 'experience', label: 'Experience' },
   { id: 'stack', label: 'Stack' },
   { id: 'credentials', label: 'Credentials' },
@@ -24,7 +25,16 @@ export default function Nav({ onOpenPalette }: NavProps) {
   const lockUntilRef = useRef<number>(0);
 
   useEffect(() => {
-    const ids = ['home', ...NAV_LINKS.map((l) => l.id)];
+    const ids = [
+      'home',
+      'projects',
+      'sdk',
+      'contributions',
+      'experience',
+      'stack',
+      'credentials',
+      'contacts',
+    ];
     let rafId = 0;
 
     const updateActive = () => {

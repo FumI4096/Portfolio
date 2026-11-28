@@ -127,7 +127,7 @@ export default function Contacts({ onOpenResume }: ContactsProps) {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <FadeUp>
           <p className="font-mono text-xs uppercase tracking-widest text-accent">
-            05 / Contact
+            06 / Contact
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             Get in Touch

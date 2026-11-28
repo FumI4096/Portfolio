@@ -38,7 +38,7 @@ export default function Stack() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                03 / Technical Matrix
+                04 / Technical Matrix
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
                 Stack &amp; Tooling
