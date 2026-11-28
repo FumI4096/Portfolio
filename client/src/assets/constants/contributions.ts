@@ -28,13 +28,13 @@ export const contributions: ContributionItem[] = [
     id: 'filament-insights',
     owner: 'Darkify19',
     repo: 'filament-insights',
-    role: 'Feature Contributor · Dashboard Builder Improvements',
+    role: 'Active Contributor · Ongoing Dashboard Builder Improvements',
     visibility: 'Public · Open Source',
     upstreamUrl: 'https://github.com/Darkify19/filament-insights',
     forkLabel: 'mimon-112/filament-insights',
     forkUrl: 'https://github.com/mimon-112/filament-insights',
     summary:
-      "Extended a senior engineer's Filament v3–v5 resource dashboard builder package by adding missing admin UX features, collapsible dashboard sections, grouped summary tables, per-widget filters, and responsive container grids with zero host Tailwind classes.",
+      "Actively contributing ongoing feature enhancements and admin UX improvements to a senior engineer's Filament v3–v5 resource dashboard builder package—including dashboard sections, grouped summary tables, per-widget filters, and responsive container grids with zero host Tailwind classes.",
     pullRequests: [
       {
         number: '#4',

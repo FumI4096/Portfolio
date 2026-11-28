@@ -23,7 +23,7 @@ export const experiences: ExperienceProps[] = [
       "Authored mimon/kafka-logger, a Composer SDK with fluent payload builders and automatic auth/error listeners powering event ingestion into UPLB's logging pipeline.",
       'Developing UPLB CLS, an event-driven centralized logging system featuring micro-batch ingestion, database partitioning, and monthly Parquet cold-storage exports archived in RustFS.',
       'Contributed configurable file settings and multi-file document imports to UPLB SalaryDocs backed by RustFS object storage.',
-      'Contributed collapsible dashboard sections, grouped summary tables (InsightTable), per-widget filters, and responsive container grids to Darkify19/filament-insights (PR #3 & #4).',
+      'Actively contributing ongoing feature and UX improvements to Darkify19/filament-insights, including dashboard sections, grouped summary tables (InsightTable), per-widget filters, and responsive container grids.',
     ],
     stackTags: [
       'Laravel',
