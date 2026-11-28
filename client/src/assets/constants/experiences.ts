@@ -21,7 +21,7 @@ export const experiences: ExperienceProps[] = [
     orderedList: [
       'Developed CFNR Legacy, a management information system for CFNR featuring document management, Kafka-filtered personnel/unit retrievals, committee approval-path workflows, and FSR/RSR workload unit computation.',
       "Authored mimon/kafka-logger, a Composer SDK with fluent payload builders and automatic auth/error listeners powering event ingestion into UPLB's logging pipeline.",
-      'Developing UPLB CLS, an event-driven centralized logging system featuring micro-batch ingestion, database partitioning, and monthly Parquet cold-storage exports archived in RustFS.',
+      'Developing UPLB CLS, an event-driven centralized logging system (21K+ logs ingested) featuring micro-batch ingestion, database partitioning, and monthly Parquet cold-storage exports archived in RustFS.',
       'Contributed configurable file settings and multi-file document imports to UPLB SalaryDocs backed by RustFS object storage.',
       'Actively contributing ongoing feature and UX improvements to Darkify19/filament-insights, including dashboard sections, grouped summary tables (InsightTable), per-widget filters, and responsive container grids.',
     ],

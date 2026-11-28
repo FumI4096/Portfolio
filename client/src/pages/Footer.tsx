@@ -1,5 +1,5 @@
 import { Command } from 'lucide-react';
-import { FaFacebook, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import BrandMark from '../components/BrandMark';
 
 interface FooterProps {
@@ -12,16 +12,6 @@ const SOCIALS = [
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/',
     icon: FaLinkedin,
-  },
-  {
-    label: 'Facebook',
-    href: 'https://www.facebook.com/mimon.maiquez/',
-    icon: FaFacebook,
-  },
-  {
-    label: 'Instagram',
-    href: 'https://www.instagram.com/se1_mon/',
-    icon: FaInstagram,
   },
 ];
 

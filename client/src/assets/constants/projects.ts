@@ -59,6 +59,7 @@ export interface ProjectProps {
   stack: ProjectStackItem[];
   links?: ProjectLinkItem[];
   installCommand?: string;
+  metric?: string;
   repoNote?: string;
   ongoingProject?: boolean;
 }
@@ -107,7 +108,7 @@ export const projects: ProjectProps[] = [
     overview:
       'Core institutional observability and audit logging infrastructure developed for UPLB Digital Innovation Center. Standardizes how distributed university applications emit, transport, validate, and retain structured activity logs through an event-driven Kafka backbone.',
     highlights: [
-      'Event-driven Kafka ingestion pipeline collecting structured logs across UPLB applications via the mimon/kafka-logger SDK',
+      'Event-driven Kafka ingestion pipeline collecting 21,000+ structured logs across UPLB applications via the mimon/kafka-logger SDK',
       'Implemented micro-batch ingestion and database partitioning for high-throughput query and storage optimization',
       'Built a monthly Parquet export module preserving cold-storage audit archives in RustFS object storage',
     ],
@@ -120,6 +121,7 @@ export const projects: ProjectProps[] = [
       { icon: DiRedis, label: 'Redis' },
       { icon: FaDocker, label: 'Docker' },
     ],
+    metric: '21K+ logs',
     repoNote: 'Internal · UPLB DIC Infrastructure',
   },
   {

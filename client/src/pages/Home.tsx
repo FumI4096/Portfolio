@@ -1,5 +1,5 @@
 import { ArrowDownRight, FileText } from 'lucide-react';
-import { FaFacebook, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import PipelineInspector from '../components/PipelineInspector';
 import { FadeUp, MaskReveal } from '../components/MotionPrimitives';
 
@@ -19,16 +19,6 @@ const SOCIALS = [
     href: 'https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/',
     icon: FaLinkedin,
   },
-  {
-    label: 'Facebook',
-    href: 'https://www.facebook.com/mimon.maiquez/',
-    icon: FaFacebook,
-  },
-  {
-    label: 'Instagram',
-    href: 'https://www.instagram.com/se1_mon/',
-    icon: FaInstagram,
-  },
 ];
 
 const METRICS = [
@@ -36,6 +26,11 @@ const METRICS = [
     label: 'Current Role',
     value: 'UPLB DIC · Programmer',
     detail: 'CFNR Legacy, UPLB CLS & kafka-logger',
+  },
+  {
+    label: 'CLS Telemetry',
+    value: '21K+ Logs',
+    detail: 'Ingested via Kafka & mimon/kafka-logger',
   },
   {
     label: 'Shipped Systems',
@@ -150,9 +145,9 @@ export default function Home({ onOpenResume, onOpenPalette }: HomeProps) {
 
         {/* Hairline Engineering Snapshot Strip */}
         <FadeUp immediate delay={0.45}>
-          <div className="mt-14 grid grid-cols-1 divide-y divide-hairline overflow-hidden rounded-xl border border-hairline bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
             {METRICS.map((item) => (
-              <div key={item.label} className="px-5 py-4">
+              <div key={item.label} className="bg-surface px-5 py-4">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   {item.label}
                 </p>

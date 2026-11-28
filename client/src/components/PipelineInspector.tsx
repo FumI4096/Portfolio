@@ -105,14 +105,14 @@ const SCENARIOS: PipelineScenario[] = [
       {
         id: 'cls-ingestor',
         label: 'CLS Ingestor',
-        sublabel: 'Hot Audit Database',
+        sublabel: '21K+ Indexed Logs',
         summary:
-          'Consumes active event streams into indexed PostgreSQL storage for real-time querying and live dashboards.',
+          'Consumes active event streams into indexed PostgreSQL storage with micro-batching and partitioning across 21,000+ live logs.',
         stack: ['UPLB CLS', 'PostgreSQL', 'Laravel'],
         payload: {
           tier: 'hot_storage',
-          indexed: true,
-          rollover_days: 30,
+          logs_ingested: '21,000+',
+          partitioned: true,
           latency_ms: 6.4,
         },
       },
@@ -425,7 +425,7 @@ const SCENARIOS: PipelineScenario[] = [
   {
     id: 'kiddoreads',
     tab: 'KidDoReads',
-    title: 'Capstone · AI Literacy Architecture',
+    title: 'Capstone · Literacy Architecture',
     protocol: 'FLASK · REDIS · OPENAI · MYSQL',
     defaultNode: 2,
     nodes: [

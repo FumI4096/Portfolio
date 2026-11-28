@@ -30,16 +30,6 @@ const DIRECT_CHANNELS = [
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/',
   },
-  {
-    id: 'facebook',
-    label: 'Facebook',
-    href: 'https://www.facebook.com/mimon.maiquez/',
-  },
-  {
-    id: 'instagram',
-    label: 'Instagram',
-    href: 'https://www.instagram.com/se1_mon/',
-  },
 ];
 
 function getPhilippineTime(): string {

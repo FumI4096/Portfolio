@@ -24,12 +24,19 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
             <span>·</span>
             <span>{project.year}</span>
           </div>
-          {project.ongoingProject && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-border bg-accent-soft px-2 py-0.5 text-[10px] text-accent">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Ongoing
-            </span>
-          )}
+          <div className="flex items-center gap-1.5">
+            {project.metric && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-border bg-accent-soft px-2 py-0.5 text-[10px] font-medium text-accent">
+                {project.metric}
+              </span>
+            )}
+            {project.ongoingProject && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-border bg-accent-soft px-2 py-0.5 text-[10px] text-accent">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Ongoing
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Harmonized Browser-Chrome Screenshot Frame */}

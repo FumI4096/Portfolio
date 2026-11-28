@@ -98,12 +98,19 @@ export default function ProjectDrawer({
                     {project.role}
                   </p>
                 </div>
-                {project.ongoingProject && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-border bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-accent">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    In Development
-                  </span>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {project.metric && (
+                    <span className="inline-flex items-center rounded-full border border-accent-border bg-accent-soft px-2.5 py-1 font-mono text-[11px] font-medium text-accent">
+                      {project.metric}
+                    </span>
+                  )}
+                  {project.ongoingProject && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-border bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-accent">
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                      In Development
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* Minimal Browser-Framed Preview */}
@@ -184,10 +191,10 @@ export default function ProjectDrawer({
                 </p>
               </div>
 
-              {/* Engineering Highlights */}
+              {/* Highlights */}
               <div className="mt-6">
                 <h4 className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                  Engineering Highlights
+                  Highlights
                 </h4>
                 <ul className="mt-3 flex flex-col gap-2.5">
                   {project.highlights.map((item, idx) => (

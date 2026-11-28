@@ -43,7 +43,10 @@ function MainHome() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      <Nav onOpenPalette={() => setIsPaletteOpen(true)} />
+      <Nav
+        onOpenPalette={() => setIsPaletteOpen(true)}
+        onOpenResume={() => setIsResumeOpen(true)}
+      />
 
       <main>
         <Home
