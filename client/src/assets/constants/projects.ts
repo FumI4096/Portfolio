@@ -93,7 +93,6 @@ export const projects: ProjectProps[] = [
       { icon: FaDocker, label: 'Docker' },
     ],
     repoNote: 'Internal · UPLB DIC System',
-    ongoingProject: true,
   },
   {
     id: 'uplb-cls',
@@ -123,6 +122,7 @@ export const projects: ProjectProps[] = [
     ],
     metric: '21K+ logs',
     repoNote: 'Internal · UPLB DIC Infrastructure',
+    ongoingProject: true,
   },
   {
     id: 'kafka-logger',
@@ -161,8 +161,41 @@ export const projects: ProjectProps[] = [
     ],
   },
   {
-    id: 'yakuza-platform',
+    id: 'kafka-filter',
     index: '04',
+    title: 'mimon/kafka-filter',
+    year: '2026',
+    role: 'Package Author · Filament Plugin & SDK',
+    category: 'SDK',
+    visualType: 'kafka-filter',
+    description:
+      'Reusable Filament (v3–v5) plugin and Laravel filter engine for filtering incoming Kafka consumer messages via row-level predicates and allowlisted field projection.',
+    overview:
+      'Modular Laravel & Filament package designed to let teams manage Kafka consumer filtering rules declaratively—dropping non-matching topic messages and projecting only allowlisted payload fields before persistence.',
+    highlights: [
+      'Drop-in Filament PanelProvider plugin supporting Filament v3, v4, and v5 for managing Kafka filter rules',
+      'Row-level predicate filtering and allowlisted field projection via KafkaFilter::apply($topic, $payload)',
+      'Zero-boilerplate FilterableKafkaConsumer::wrap() adapter compatible with mateusjunges/laravel-kafka consumers',
+    ],
+    stack: [
+      { icon: FaPhp, label: 'PHP' },
+      { icon: FaLaravel, label: 'Laravel' },
+      { icon: SiFilament, label: 'Filament' },
+      { icon: SiApachekafka, label: 'Apache Kafka' },
+    ],
+    installCommand: 'composer require mimon/kafka-filter',
+    links: [
+      {
+        icon: FiGithub,
+        label: 'GitHub',
+        href: 'https://github.com/FumI4096/kafka-filter',
+      },
+    ],
+    ongoingProject: true,
+  },
+  {
+    id: 'yakuza-platform',
+    index: '05',
     title: 'Yakuza Platform',
     year: '2026',
     role: 'Backend & Bot Engineer',
@@ -185,7 +218,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'kiddoreads',
-    index: '05',
+    index: '06',
     title: 'KidDoReads',
     year: '2025',
     role: 'Lead Developer · Capstone',
@@ -210,7 +243,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'trackhub',
-    index: '06',
+    index: '07',
     title: 'TrackHub',
     year: '2024',
     role: 'Android Developer',
@@ -242,7 +275,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'harbest',
-    index: '07',
+    index: '08',
     title: 'HarBest',
     year: '2024',
     role: 'Software Developer',
@@ -271,7 +304,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'payroll-system',
-    index: '08',
+    index: '09',
     title: 'Payroll System',
     year: '2024',
     role: 'Software Developer',
