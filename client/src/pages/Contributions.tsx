@@ -8,14 +8,15 @@ export default function Contributions() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <FadeUp>
           <p className="font-mono text-xs uppercase tracking-widest text-accent">
-            02 / Open Source &amp; Collaborations
+            02 / UPLB DIC Collaborations
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             GitHub Contributions
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-ink-secondary">
-            Merged pull requests, fork enhancements, and feature improvements shipped into
-            open-source packages and UPLB DIC enterprise repositories.
+            Merged pull requests, fork enhancements, and feature improvements contributed
+            across UPLB Digital Innovation Center (DIC) team repositories and internal
+            systems.
           </p>
         </FadeUp>
 

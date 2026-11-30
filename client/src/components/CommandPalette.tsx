@@ -101,9 +101,9 @@ export default function CommandPalette({
       {
         id: 'nav-contributions',
         group: 'Navigate',
-        label: 'GitHub Contributions & PRs',
+        label: 'UPLB DIC Contributions & PRs',
         hint: '#contributions',
-        keywords: 'github contributions pr pull request filament insights salarydocs fork open source',
+        keywords: 'github contributions pr pull request filament insights salarydocs fork uplb dic team',
         icon: 'nav',
         action: () => navigateTo('contributions'),
       },
