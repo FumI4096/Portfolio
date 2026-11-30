@@ -63,7 +63,7 @@ const SCENARIOS: PipelineScenario[] = [
       {
         id: 'uplb-services',
         label: 'UPLB Services',
-        sublabel: 'CFNR · HRIS · Apps',
+        sublabel: 'AMP · HR · Apps',
         summary:
           'Institutional Laravel & enterprise applications emitting approval, FSR, auth, and system audit events.',
         stack: ['CFNR Legacy', 'Laravel', 'Filament'],

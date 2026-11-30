@@ -106,21 +106,21 @@ export default function ContributionCard({ contribution }: ContributionCardProps
                 key={pr.number}
                 className="overflow-hidden rounded-xl border border-hairline bg-canvas"
               >
-                <div className="flex flex-col gap-2.5 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:px-4">
+                <div className="flex flex-col gap-2.5 px-3.5 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-3 sm:px-4">
                   <button
                     type="button"
                     onClick={() => togglePr(pr.number)}
-                    className="flex min-w-0 flex-1 cursor-pointer flex-wrap items-center gap-x-2 gap-y-1.5 text-left sm:flex-nowrap"
+                    className="flex min-w-0 flex-1 cursor-pointer flex-wrap items-start gap-x-2.5 gap-y-1.5 text-left sm:flex-nowrap"
                     aria-expanded={isOpen}
                   >
                     <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-accent-border bg-accent-soft px-2 py-0.5 font-mono text-[10px] font-medium text-accent">
                       <GitMerge className="h-2.5 w-2.5" />
                       <span>{pr.status}</span>
                     </span>
-                    <span className="shrink-0 font-mono text-xs font-medium text-ink-muted">
+                    <span className="shrink-0 pt-0.5 font-mono text-xs font-medium text-ink-muted">
                       PR {pr.number}
                     </span>
-                    <span className="min-w-0 truncate font-mono text-xs font-medium text-ink">
+                    <span className="min-w-0 flex-1 pt-0.5 font-mono text-xs leading-snug font-medium text-ink">
                       {pr.title}
                     </span>
                   </button>

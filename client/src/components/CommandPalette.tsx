@@ -186,11 +186,20 @@ export default function CommandPalette({
       {
         id: 'action-github',
         group: 'Actions',
-        label: 'Copy GitHub Profile URL',
-        hint: 'GitHub',
-        keywords: 'github code copy link social',
+        label: 'Copy Personal GitHub URL',
+        hint: 'GitHub · Personal',
+        keywords: 'github personal code copy link social fumi4096',
         icon: 'copy',
         action: () => copyValue('action-github', 'https://github.com/FumI4096'),
+      },
+      {
+        id: 'action-github-uplb',
+        group: 'Actions',
+        label: 'Copy UPLB GitHub URL',
+        hint: 'GitHub · UPLB',
+        keywords: 'github uplb dic work code copy link social mimon-112',
+        icon: 'copy',
+        action: () => copyValue('action-github-uplb', 'https://github.com/mimon-112'),
       },
       {
         id: 'action-linkedin',
@@ -203,6 +212,19 @@ export default function CommandPalette({
           copyValue(
             'action-linkedin',
             'https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/'
+          ),
+      },
+      {
+        id: 'action-jobstreet',
+        group: 'Actions',
+        label: 'Copy JobStreet Profile URL',
+        hint: 'JobStreet',
+        keywords: 'jobstreet seek jobs resume career copy link social',
+        icon: 'copy',
+        action: () =>
+          copyValue(
+            'action-jobstreet',
+            'https://ph.jobstreet.com/profiles/seimonelias-maiquez-55hrpd28kq'
           ),
       },
     ];

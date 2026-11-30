@@ -11,7 +11,7 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaBriefcase, FaGithub, FaLinkedin } from 'react-icons/fa';
 import BrandMark from './BrandMark';
 import { useTheme } from '../context/ThemeContext';
 import { EDITORIAL_EASE } from './MotionPrimitives';
@@ -31,11 +31,29 @@ const NAV_LINKS = [
 ];
 
 const SHEET_SOCIALS = [
-  { label: 'GitHub', href: 'https://github.com/FumI4096', icon: FaGithub },
+  {
+    label: 'GitHub (Personal)',
+    tag: 'Personal',
+    href: 'https://github.com/FumI4096',
+    icon: FaGithub,
+  },
+  {
+    label: 'GitHub (UPLB)',
+    tag: 'UPLB',
+    href: 'https://github.com/mimon-112',
+    icon: FaGithub,
+  },
   {
     label: 'LinkedIn',
+    tag: undefined,
     href: 'https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/',
     icon: FaLinkedin,
+  },
+  {
+    label: 'JobStreet',
+    tag: undefined,
+    href: 'https://ph.jobstreet.com/profiles/seimonelias-maiquez-55hrpd28kq',
+    icon: FaBriefcase,
   },
 ];
 
@@ -257,17 +275,21 @@ export default function Nav({ onOpenPalette, onOpenResume }: NavProps) {
                     </div>
 
                     <div className="mt-3 flex items-center justify-between border-t border-hairline pt-2.5">
-                      <div className="flex items-center gap-1.5">
-                        {SHEET_SOCIALS.map(({ label, href, icon: Icon }) => (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {SHEET_SOCIALS.map(({ label, tag, href, icon: Icon }) => (
                           <a
                             key={label}
                             href={href}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={label}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-hairline bg-surface text-ink-secondary transition-colors hover:border-accent-border hover:text-accent"
+                            title={label}
+                            className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-hairline bg-surface text-ink-secondary transition-colors hover:border-accent-border hover:text-accent ${
+                              tag ? 'px-2 font-mono text-[10px]' : 'w-8'
+                            }`}
                           >
                             <Icon className="h-3.5 w-3.5" />
+                            {tag && <span>{tag}</span>}
                           </a>
                         ))}
                       </div>

@@ -1,5 +1,5 @@
 import { ArrowDownRight, FileText } from 'lucide-react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaBriefcase, FaGithub, FaLinkedin } from 'react-icons/fa';
 import PipelineInspector from '../components/PipelineInspector';
 import { FadeUp, MaskReveal } from '../components/MotionPrimitives';
 
@@ -10,14 +10,28 @@ interface HomeProps {
 
 const SOCIALS = [
   {
-    label: 'GitHub',
+    label: 'GitHub (Personal)',
+    shortLabel: 'Personal',
     href: 'https://github.com/FumI4096',
     icon: FaGithub,
   },
   {
+    label: 'GitHub (UPLB)',
+    shortLabel: 'UPLB',
+    href: 'https://github.com/mimon-112',
+    icon: FaGithub,
+  },
+  {
     label: 'LinkedIn',
+    shortLabel: 'LinkedIn',
     href: 'https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/',
     icon: FaLinkedin,
+  },
+  {
+    label: 'JobStreet',
+    shortLabel: 'JobStreet',
+    href: 'https://ph.jobstreet.com/profiles/seimonelias-maiquez-55hrpd28kq',
+    icon: FaBriefcase,
   },
 ];
 
@@ -118,8 +132,8 @@ export default function Home({ onOpenResume, onOpenPalette }: HomeProps) {
                 <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   Links
                 </span>
-                <div className="flex items-center gap-2">
-                  {SOCIALS.map(({ label, href, icon: Icon }) => (
+                <div className="flex flex-wrap items-center gap-2">
+                  {SOCIALS.map(({ label, shortLabel, href, icon: Icon }) => (
                     <a
                       key={label}
                       href={href}
@@ -127,9 +141,10 @@ export default function Home({ onOpenResume, onOpenPalette }: HomeProps) {
                       rel="noopener noreferrer"
                       aria-label={label}
                       title={label}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface text-ink-secondary transition-colors hover:border-accent-border hover:text-accent"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-2.5 py-2 font-mono text-[11px] text-ink-secondary transition-colors hover:border-accent-border hover:text-accent"
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-3.5 w-3.5" />
+                      <span>{shortLabel}</span>
                     </a>
                   ))}
                 </div>

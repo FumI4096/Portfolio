@@ -80,7 +80,7 @@ export const contributions: ContributionItem[] = [
       {
         number: '#1',
         title: 'feat: add configurable file settings and expanded multi-file entries',
-        status: 'Merged & Applied',
+        status: 'Merged',
         date: 'Oct 15, 2026',
         url: 'https://github.com/Jicoy/uplb-salarydocs/pull/1',
         highlights: [

@@ -22,13 +22,23 @@ interface ContactsProps {
 const DIRECT_CHANNELS = [
   {
     id: 'github',
-    label: 'GitHub',
+    label: 'GitHub (Personal)',
     href: 'https://github.com/FumI4096',
+  },
+  {
+    id: 'github-uplb',
+    label: 'GitHub (UPLB)',
+    href: 'https://github.com/mimon-112',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/',
+  },
+  {
+    id: 'jobstreet',
+    label: 'JobStreet',
+    href: 'https://ph.jobstreet.com/profiles/seimonelias-maiquez-55hrpd28kq',
   },
 ];
 
