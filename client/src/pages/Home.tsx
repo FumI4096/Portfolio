@@ -53,7 +53,7 @@ const METRICS = [
   },
   {
     label: 'Verified Credentials',
-    value: '08 Certifications',
+    value: '08 Credentials',
     detail: 'Certiport, Cisco & System Design',
   },
 ];

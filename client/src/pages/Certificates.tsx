@@ -11,7 +11,7 @@ export default function Certificates() {
             05 / Verified Credentials
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Certifications
+            Credentials
           </h2>
           <p className="mt-2 max-w-lg text-sm text-ink-secondary">
             Industry-verified badges and system design credentials. Select any item to

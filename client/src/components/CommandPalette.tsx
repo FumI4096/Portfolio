@@ -128,7 +128,7 @@ export default function CommandPalette({
       {
         id: 'nav-credentials',
         group: 'Navigate',
-        label: 'Credentials & Certifications',
+        label: 'Verified Credentials',
         hint: '#credentials',
         keywords: 'certificates credentials badges certiport cisco udemy',
         icon: 'nav',
