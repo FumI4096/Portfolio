@@ -1,5 +1,5 @@
-import CfnrImg from '../images/cfnrlegacy.jpg';
-import ClsImg from '../images/uplbcls.jpg';
+import CfnrImg from '../images/cfnrlegacy.png';
+import ClsImg from '../images/uplbcls.png';
 import YzImg from '../images/yzplatform.png';
 import KdrImg from '../images/kdrimg.png';
 import TrackhubImg from '../images/trackhubimg.jpg';
