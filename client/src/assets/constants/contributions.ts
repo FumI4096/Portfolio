@@ -37,6 +37,31 @@ export const contributions: ContributionItem[] = [
       "Actively contributing ongoing feature enhancements and admin UX improvements to a senior UPLB DIC engineer's Filament v3–v5 resource dashboard builder package—including dashboard sections, grouped summary tables, per-widget filters, and responsive container grids with zero host Tailwind classes.",
     pullRequests: [
       {
+        number: '#6',
+        title: 'feat(insights): multi-tab dashboard builder, editorial blocks, multi-model templates, design studio, and skeletal loading',
+        status: 'Merged',
+        date: 'Dec 04, 2026',
+        url: 'https://github.com/Darkify19/filament-insights/pull/6',
+        highlights: [
+          'Added a new template layout and a navigation bar, featuring pre-made sections and widgets, allowing users to quickly compose dashboards with multiple tabs and editorial blocks. It also enables users to create reusable template layouts, allowing for the reuse of dashboard layouts across different data models.',
+          'New default and configurable elements (background, borders, horizontal lines, paddings and alignments) on widgets and sections.',
+          'Integrated skeletal loading for widgets and sections.',
+        ],
+      },
+      {
+        number: '#5',
+        title: 'feat: expand insights into a full dashboard composer with relationships, modern charts, editorial blocks, and templates',
+        status: 'Merged',
+        date: 'Dec 03, 2026',
+        url: 'https://github.com/Darkify19/filament-insights/pull/5',
+        highlights: [
+          'Added new hero/banner widgets (InsightHero, InsightNote), introducing editorial blocks and rich-text content to the dashboard composer.',
+          'Expanded insight metrics with new chart types: bar, horizontal bar, stacked bar, line, area, doughnut, pie, distribution (2-column progress list), and cards (mini breakdown card grid).',
+          'Updated InsightTable to support BelongsTo relationships, allowing for dynamic filtering and sorting based on related model data.',
+          'Added 1-hop relationship support (InsightQuery) for dashboard-level filters, enabling users to filter insights based on related model attributes.',
+        ],
+      },
+      {
         number: '#4',
         title: 'feat: add dashboard sections and grouped summary table widget',
         status: 'Merged',
