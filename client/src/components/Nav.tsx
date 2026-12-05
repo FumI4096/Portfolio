@@ -66,6 +66,7 @@ export default function Nav({ onOpenPalette, onOpenResume }: NavProps) {
   useEffect(() => {
     const ids = [
       'home',
+      'architecture',
       'projects',
       'sdk',
       'contributions',
