@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import Nav from './components/Nav';
+import PipelineInspector from './components/PipelineInspector';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import Contributions from './pages/Contributions';
@@ -53,6 +54,7 @@ function MainHome() {
           onOpenResume={() => setIsResumeOpen(true)}
           onOpenPalette={() => setIsPaletteOpen(true)}
         />
+        <PipelineInspector />
         <Projects onSelectProject={setSelectedProject} />
         <Suspense
           fallback={

@@ -74,11 +74,20 @@ export default function CommandPalette({
       {
         id: 'nav-home',
         group: 'Navigate',
-        label: 'Home & Blueprint',
+        label: 'Home & Overview',
         hint: '#home',
-        keywords: 'home hero top blueprint kafka',
+        keywords: 'home hero top overview',
         icon: 'nav',
         action: () => navigateTo('home'),
+      },
+      {
+        id: 'nav-architecture',
+        group: 'Navigate',
+        label: 'High-Level Design Diagrams',
+        hint: '#architecture',
+        keywords: 'hld architecture blueprint diagram system design kafka cls cfnr kiddoreads',
+        icon: 'nav',
+        action: () => navigateTo('architecture'),
       },
       {
         id: 'nav-projects',
