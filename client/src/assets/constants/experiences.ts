@@ -16,7 +16,7 @@ export const experiences: ExperienceProps[] = [
     positionType: 'Contract',
     title: 'CFNR Legacy & UPLB CLS',
     client:
-      'University of the Philippines Los Baños (UPLB) — Digital Innovation Center (DIC)',
+      'University of the Philippines Los Baños (UPLB) — Digital Innovation Center (DIC) - Information System and Database Section (ISDS)',
     isCurrent: true,
     orderedList: [
       'Developed CFNR Legacy, a management information system for CFNR featuring document management, Kafka-filtered personnel/unit retrievals, committee approval-path workflows, and FSR/RSR workload unit computation.',

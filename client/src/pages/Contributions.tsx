@@ -15,7 +15,7 @@ export default function Contributions() {
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-ink-secondary">
             Merged pull requests, fork enhancements, and feature improvements contributed
-            across UPLB Digital Innovation Center (DIC) team repositories and internal
+            across UPLB Digital Innovation Center - Information System and Database Section (DIC - ISDS) team repositories and internal
             systems.
           </p>
         </FadeUp>
