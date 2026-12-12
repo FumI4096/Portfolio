@@ -1,5 +1,6 @@
 import CfnrImg from '../images/cfnrlegacy.png';
 import ClsImg from '../images/uplbcls.png';
+import PlayPulseImg from '../images/playpulse.jpg';
 import YzImg from '../images/yzplatform.png';
 import KdrImg from '../images/kdrimg.png';
 import TrackhubImg from '../images/trackhubimg.jpg';
@@ -16,6 +17,8 @@ import {
   FaDiscord,
   FaPhp,
   FaDocker,
+  FaReact,
+  FaNodeJs,
 } from 'react-icons/fa';
 import {
   SiSqlite,
@@ -23,6 +26,10 @@ import {
   SiFlask,
   SiApachekafka,
   SiFilament,
+  SiTypescript,
+  SiSocketdotio,
+  SiPrisma,
+  SiPm2,
 } from 'react-icons/si';
 import { RiTailwindCssFill } from 'react-icons/ri';
 import { AiOutlineOpenAI } from 'react-icons/ai';
@@ -125,8 +132,41 @@ export const projects: ProjectProps[] = [
     ongoingProject: true,
   },
   {
-    id: 'kafka-logger',
+    id: 'play-pulse',
     index: '03',
+    title: 'PlayPulse',
+    year: '2026',
+    role: 'Full-Stack & Real-Time Engineer · UPLB DIC',
+    category: 'Systems',
+    picture: PlayPulseImg,
+    description:
+      'Gamified real-time live party and icebreaker platform featuring 4 server-authoritative Socket.IO multiplayer games with zero-login guest play.',
+    overview:
+      'Built for UPLB DIC (playpulse.uplb.edu.ph) as a one-screen, everyone-plays multiplayer platform hosting Quiz Bee, Human Bingo (with live camera Polaroid Wall), Draw Me (HTML5 Canvas sketch-and-guess), and Built Different. Architected around server-authoritative Socket.IO game engines, dual-token JWT host auth, Redis-backed layered rate limiting, and Docker + PM2 + Nginx VM deployment.',
+    highlights: [
+      'Engineered 4 server-authoritative Socket.IO multiplayer games (Quiz Bee, Human Bingo, Draw Me, Built Different) with 60-second reconnection grace periods and Host Lock/Kick controls',
+      'Implemented team-controlled host auth using 15m Access JWTs, rotating 7d HttpOnly Refresh Tokens with reuse revocation, allowlisted Google OAuth, and zero-login guest room joins',
+      'Built Redis-backed tiered HTTP rate limiters (NAT-friendly room joins + strict login brute-force protection) alongside per-socket token bucket throttling',
+      'Deployed to production VM with Dockerized PostgreSQL (Prisma) and Redis, PM2-managed API/client processes, host Nginx reverse proxy, and Vitest multi-socket integration tests',
+    ],
+    stack: [
+      { icon: FaReact, label: 'React' },
+      { icon: SiTypescript, label: 'TypeScript' },
+      { icon: FaNodeJs, label: 'Node.js' },
+      { icon: SiSocketdotio, label: 'Socket.IO' },
+      { icon: BiLogoPostgresql, label: 'PostgreSQL' },
+      { icon: SiPrisma, label: 'Prisma' },
+      { icon: DiRedis, label: 'Redis' },
+      { icon: FaDocker, label: 'Docker' },
+      { icon: SiPm2, label: 'PM2' },
+    ],
+    metric: '4 Live Games',
+    repoNote: 'Private · DIC-ISDS (UPLB DIC)',
+    ongoingProject: true,
+  },
+  {
+    id: 'kafka-logger',
+    index: '04',
     title: 'mimon/kafka-logger',
     year: '2026',
     role: 'Package Author · Packagist SDK',
@@ -162,7 +202,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'kafka-filter',
-    index: '04',
+    index: '05',
     title: 'mimon/kafka-filter',
     year: '2026',
     role: 'Package Author · Filament Plugin & SDK',
@@ -195,7 +235,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'yakuza-platform',
-    index: '05',
+    index: '06',
     title: 'Yakuza Platform',
     year: '2026',
     role: 'Backend & Bot Engineer',
@@ -218,7 +258,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'kiddoreads',
-    index: '06',
+    index: '07',
     title: 'KidDoReads',
     year: '2025',
     role: 'Lead Developer · Capstone',
@@ -243,7 +283,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'trackhub',
-    index: '07',
+    index: '08',
     title: 'TrackHub',
     year: '2024',
     role: 'Android Developer',
@@ -275,7 +315,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'harbest',
-    index: '08',
+    index: '09',
     title: 'HarBest',
     year: '2024',
     role: 'Software Developer',
@@ -304,7 +344,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'payroll-system',
-    index: '09',
+    index: '10',
     title: 'Payroll System',
     year: '2024',
     role: 'Software Developer',
