@@ -15,7 +15,7 @@ type StackTab = 'All' | StackCategory;
 const TABS: StackTab[] = [
   'All',
   'Frontend',
-  'Backend & Data',
+  'Backend',
   'Infrastructure & Tools',
 ];
 
@@ -27,7 +27,7 @@ export default function Stack() {
       ? allStackIcons
       : activeTab === 'Frontend'
         ? frontEndIcons
-        : activeTab === 'Backend & Data'
+        : activeTab === 'Backend'
           ? backEndIcons
           : toolIcons;
 

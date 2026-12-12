@@ -33,7 +33,7 @@ import { DiMsqlServer, DiMysql, DiRedis } from 'react-icons/di';
 import { AiFillOpenAI } from 'react-icons/ai';
 import { BiLogoFlask, BiLogoPostgresql } from 'react-icons/bi';
 
-export type StackCategory = 'Frontend' | 'Backend & Data' | 'Infrastructure & Tools';
+export type StackCategory = 'Frontend' | 'Backend' | 'Infrastructure & Tools';
 
 export interface IconProps {
   icon: IconType;
@@ -52,21 +52,21 @@ export const frontEndIcons: IconProps[] = [
 ];
 
 export const backEndIcons: IconProps[] = [
-  { icon: FaLaravel, iconLanguage: 'Laravel', category: 'Backend & Data' },
-  { icon: SiFilament, iconLanguage: 'Filament', category: 'Backend & Data' },
-  { icon: FaPhp, iconLanguage: 'PHP', category: 'Backend & Data' },
-  { icon: FaNodeJs, iconLanguage: 'Node.js', category: 'Backend & Data' },
-  { icon: SiExpress, iconLanguage: 'Express', category: 'Backend & Data' },
-  { icon: FaPython, iconLanguage: 'Python', category: 'Backend & Data' },
-  { icon: BiLogoFlask, iconLanguage: 'Flask', category: 'Backend & Data' },
-  { icon: FaJava, iconLanguage: 'Java', category: 'Backend & Data' },
-  { icon: BiLogoPostgresql, iconLanguage: 'PostgreSQL', category: 'Backend & Data' },
-  { icon: DiMysql, iconLanguage: 'MySQL', category: 'Backend & Data' },
-  { icon: SiMongodb, iconLanguage: 'MongoDB', category: 'Backend & Data' },
-  { icon: DiMsqlServer, iconLanguage: 'MS SQL Server', category: 'Backend & Data' },
-  { icon: SiSqlite, iconLanguage: 'SQLite', category: 'Backend & Data' },
-  { icon: DiRedis, iconLanguage: 'Redis', category: 'Backend & Data' },
-  { icon: SiPrisma, iconLanguage: 'Prisma', category: 'Backend & Data' },
+  { icon: FaLaravel, iconLanguage: 'Laravel', category: 'Backend' },
+  { icon: SiFilament, iconLanguage: 'Filament', category: 'Backend' },
+  { icon: FaPhp, iconLanguage: 'PHP', category: 'Backend' },
+  { icon: FaNodeJs, iconLanguage: 'Node.js', category: 'Backend' },
+  { icon: SiExpress, iconLanguage: 'Express', category: 'Backend' },
+  { icon: FaPython, iconLanguage: 'Python', category: 'Backend' },
+  { icon: BiLogoFlask, iconLanguage: 'Flask', category: 'Backend' },
+  { icon: FaJava, iconLanguage: 'Java', category: 'Backend' },
+  { icon: BiLogoPostgresql, iconLanguage: 'PostgreSQL', category: 'Backend' },
+  { icon: DiMysql, iconLanguage: 'MySQL', category: 'Backend' },
+  { icon: SiMongodb, iconLanguage: 'MongoDB', category: 'Backend' },
+  { icon: DiMsqlServer, iconLanguage: 'MS SQL Server', category: 'Backend' },
+  { icon: SiSqlite, iconLanguage: 'SQLite', category: 'Backend' },
+  { icon: DiRedis, iconLanguage: 'Redis', category: 'Backend' },
+  { icon: SiPrisma, iconLanguage: 'Prisma', category: 'Backend' },
 ];
 
 export const toolIcons: IconProps[] = [
