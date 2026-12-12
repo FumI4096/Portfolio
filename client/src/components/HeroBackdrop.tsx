@@ -8,89 +8,139 @@ interface TracePath {
   delay: number;
 }
 
-const TRACES: TracePath[] = [
+const DESKTOP_TRACES: TracePath[] = [
   {
-    id: 'trace-1',
-    d: 'M 520 56 H 780 V 148 H 1040 V 210 H 1240',
+    id: 'desktop-1',
+    d: 'M 720 48 H 920 V 144 H 1110 V 210 H 1270',
     waypoints: [
-      [520, 56],
-      [780, 56],
-      [780, 148],
-      [1040, 148],
-      [1040, 210],
-      [1240, 210],
+      [720, 48],
+      [920, 48],
+      [920, 144],
+      [1110, 144],
+      [1110, 210],
+      [1270, 210],
     ],
     duration: 5.8,
     delay: 0,
   },
   {
-    id: 'trace-2',
-    d: 'M 640 248 H 890 V 148 H 1140 V 84 H 1260',
+    id: 'desktop-2',
+    d: 'M 780 236 H 980 V 144 H 1170 V 78 H 1275',
     waypoints: [
-      [640, 248],
-      [890, 248],
-      [890, 148],
-      [1140, 148],
-      [1140, 84],
-      [1260, 84],
+      [780, 236],
+      [980, 236],
+      [980, 144],
+      [1170, 144],
+      [1170, 78],
+      [1275, 78],
     ],
     duration: 6.4,
     delay: 1.4,
   },
   {
-    id: 'trace-3',
-    d: 'M 420 356 H 720 V 272 H 980 V 356 H 1220',
+    id: 'desktop-3',
+    d: 'M 690 324 H 880 V 262 H 1070 V 324 H 1260',
     waypoints: [
-      [420, 356],
-      [720, 356],
-      [720, 272],
-      [980, 272],
-      [980, 356],
-      [1220, 356],
+      [690, 324],
+      [880, 324],
+      [880, 262],
+      [1070, 262],
+      [1070, 324],
+      [1260, 324],
     ],
     duration: 6.8,
     delay: 2.3,
   },
   {
-    id: 'trace-4',
-    d: 'M 840 16 V 112 H 1010 V 296 H 1170 V 420',
+    id: 'desktop-4',
+    d: 'M 960 12 V 104 H 1090 V 284 H 1210 V 380',
     waypoints: [
-      [840, 16],
-      [840, 112],
-      [1010, 112],
-      [1010, 296],
-      [1170, 296],
-      [1170, 420],
+      [960, 12],
+      [960, 104],
+      [1090, 104],
+      [1090, 284],
+      [1210, 284],
+      [1210, 380],
     ],
     duration: 6.2,
     delay: 0.9,
   },
   {
-    id: 'trace-5',
-    d: 'M 1080 18 V 148 H 890 V 310 H 610',
+    id: 'desktop-5',
+    d: 'M 1140 16 V 144 H 980 V 296 H 760',
     waypoints: [
-      [1080, 18],
-      [1080, 148],
-      [890, 148],
-      [890, 310],
-      [610, 310],
+      [1140, 16],
+      [1140, 144],
+      [980, 144],
+      [980, 296],
+      [760, 296],
     ],
     duration: 5.5,
     delay: 3.1,
   },
 ];
 
-const NODES: [number, number][] = [
-  [780, 56],
-  [780, 148],
-  [890, 148],
-  [1040, 148],
-  [1040, 210],
-  [1140, 148],
-  [980, 272],
-  [720, 272],
-  [890, 248],
-  [1010, 296],
+const DESKTOP_NODES: [number, number][] = [
+  [920, 48],
+  [920, 144],
+  [980, 144],
+  [1110, 144],
+  [1110, 210],
+  [1170, 144],
+  [1070, 262],
+  [880, 262],
+  [980, 236],
+  [1090, 284],
+];
+
+const MOBILE_TRACES: TracePath[] = [
+  {
+    id: 'mobile-1',
+    d: 'M 210 24 H 316 V 76 H 384 V 188 H 416',
+    waypoints: [
+      [210, 24],
+      [316, 24],
+      [316, 76],
+      [384, 76],
+      [384, 188],
+      [416, 188],
+    ],
+    duration: 5.4,
+    delay: 0,
+  },
+  {
+    id: 'mobile-2',
+    d: 'M 272 6 V 52 H 356 V 134 H 416',
+    waypoints: [
+      [272, 6],
+      [272, 52],
+      [356, 52],
+      [356, 134],
+      [416, 134],
+    ],
+    duration: 5.8,
+    delay: 1.6,
+  },
+  {
+    id: 'mobile-3',
+    d: 'M 384 76 V 264 H 416',
+    waypoints: [
+      [384, 76],
+      [384, 264],
+      [416, 264],
+    ],
+    duration: 4.8,
+    delay: 2.8,
+  },
+];
+
+const MOBILE_NODES: [number, number][] = [
+  [316, 24],
+  [316, 76],
+  [356, 52],
+  [356, 134],
+  [384, 76],
+  [384, 188],
 ];
 
 const BEAM_LEN = 0.16;
@@ -120,6 +170,94 @@ function buildDotKeyframes(waypoints: [number, number][]) {
   return { xs, ys, times, opacities };
 }
 
+function TraceLayer({
+  traces,
+  nodes,
+  prefersReducedMotion,
+  dotRadius,
+  nodeRadius,
+}: {
+  traces: TracePath[];
+  nodes: [number, number][];
+  prefersReducedMotion: boolean | null;
+  dotRadius: number;
+  nodeRadius: number;
+}) {
+  return (
+    <>
+      {traces.map((trace) => (
+        <path
+          key={trace.id}
+          d={trace.d}
+          fill="none"
+          stroke="var(--border-strong)"
+          strokeWidth="1"
+          strokeOpacity="0.55"
+        />
+      ))}
+
+      {!prefersReducedMotion &&
+        traces.map((trace) => {
+          const { xs, ys, times, opacities } = buildDotKeyframes(
+            trace.waypoints
+          );
+
+          return (
+            <g key={`${trace.id}-anim`}>
+              <motion.path
+                d={trace.d}
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                initial={{ pathLength: 0, pathOffset: 0, opacity: 0 }}
+                animate={{
+                  pathLength: [0, BEAM_LEN, BEAM_LEN, 0],
+                  pathOffset: [0, 0, 1 - BEAM_LEN, 1],
+                  opacity: [0, 0.6, 0.6, 0],
+                }}
+                transition={{
+                  duration: trace.duration,
+                  delay: trace.delay,
+                  times: [0, T_ENTER, T_HEAD_END, 1],
+                  repeat: Infinity,
+                  ease: 'linear',
+                  repeatDelay: 1.4,
+                }}
+              />
+              <motion.circle
+                r={dotRadius}
+                fill="var(--accent)"
+                initial={{ cx: xs[0], cy: ys[0], opacity: 0 }}
+                animate={{ cx: xs, cy: ys, opacity: opacities }}
+                transition={{
+                  duration: trace.duration,
+                  delay: trace.delay,
+                  times,
+                  repeat: Infinity,
+                  ease: 'linear',
+                  repeatDelay: 1.4,
+                }}
+              />
+            </g>
+          );
+        })}
+
+      {nodes.map(([cx, cy], idx) => (
+        <circle
+          key={idx}
+          cx={cx}
+          cy={cy}
+          r={nodeRadius}
+          fill="var(--bg-canvas)"
+          stroke="var(--border-strong)"
+          strokeWidth="1.2"
+        />
+      ))}
+    </>
+  );
+}
+
 export default function HeroBackdrop() {
   const prefersReducedMotion = useReducedMotion();
 
@@ -127,95 +265,58 @@ export default function HeroBackdrop() {
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
-      style={{
-        maskImage:
-          'radial-gradient(ellipse 85% 80% at 74% 38%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 92%)',
-        WebkitMaskImage:
-          'radial-gradient(ellipse 85% 80% at 74% 38%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 92%)',
-      }}
     >
-      {/* Subtle architectural dot-grid base */}
-      <div className="bg-blueprint-grid absolute inset-0 opacity-65" />
-
-      {/* Orthogonal System Architecture Traces */}
-      <svg
-        viewBox="0 0 1280 520"
-        preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full"
+      {/* Mobile / Small Screens: Top-right architectural traces clear of text */}
+      <div
+        className="absolute inset-0 sm:hidden"
+        style={{
+          maskImage:
+            'radial-gradient(ellipse 92% 55% at 88% 12%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 92%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 92% 55% at 88% 12%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 92%)',
+        }}
       >
-        {/* Static hairline circuit paths */}
-        {TRACES.map((trace) => (
-          <path
-            key={trace.id}
-            d={trace.d}
-            fill="none"
-            stroke="var(--border-strong)"
-            strokeWidth="1"
-            strokeOpacity="0.55"
+        <div className="bg-blueprint-grid absolute inset-0 opacity-60" />
+        <svg
+          viewBox="0 0 420 520"
+          preserveAspectRatio="xMaxYMin slice"
+          className="h-full w-full"
+        >
+          <TraceLayer
+            traces={MOBILE_TRACES}
+            nodes={MOBILE_NODES}
+            prefersReducedMotion={prefersReducedMotion}
+            dotRadius={2.2}
+            nodeRadius={2.2}
           />
-        ))}
+        </svg>
+      </div>
 
-        {/* Animated travelling Ice-Cyan light beams & signal nodes */}
-        {!prefersReducedMotion &&
-          TRACES.map((trace) => {
-            const { xs, ys, times, opacities } = buildDotKeyframes(
-              trace.waypoints
-            );
-
-            return (
-              <g key={`${trace.id}-anim`}>
-                <motion.path
-                  d={trace.d}
-                  fill="none"
-                  stroke="var(--accent)"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0, pathOffset: 0, opacity: 0 }}
-                  animate={{
-                    pathLength: [0, BEAM_LEN, BEAM_LEN, 0],
-                    pathOffset: [0, 0, 1 - BEAM_LEN, 1],
-                    opacity: [0, 0.6, 0.6, 0],
-                  }}
-                  transition={{
-                    duration: trace.duration,
-                    delay: trace.delay,
-                    times: [0, T_ENTER, T_HEAD_END, 1],
-                    repeat: Infinity,
-                    ease: 'linear',
-                    repeatDelay: 1.4,
-                  }}
-                />
-                <motion.circle
-                  r="2.6"
-                  fill="var(--accent)"
-                  initial={{ cx: xs[0], cy: ys[0], opacity: 0 }}
-                  animate={{ cx: xs, cy: ys, opacity: opacities }}
-                  transition={{
-                    duration: trace.duration,
-                    delay: trace.delay,
-                    times,
-                    repeat: Infinity,
-                    ease: 'linear',
-                    repeatDelay: 1.4,
-                  }}
-                />
-              </g>
-            );
-          })}
-
-        {/* Crisp junction dots */}
-        {NODES.map(([cx, cy], idx) => (
-          <circle
-            key={idx}
-            cx={cx}
-            cy={cy}
-            r="2.5"
-            fill="var(--bg-canvas)"
-            stroke="var(--border-strong)"
-            strokeWidth="1.2"
+      {/* Tablet & Desktop: Right-anchored architectural traces */}
+      <div
+        className="hidden sm:block sm:absolute sm:inset-0"
+        style={{
+          maskImage:
+            'radial-gradient(ellipse 68% 78% at 82% 38%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 58%, rgba(0,0,0,0) 94%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 68% 78% at 82% 38%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 58%, rgba(0,0,0,0) 94%)',
+        }}
+      >
+        <div className="bg-blueprint-grid absolute inset-0 opacity-65" />
+        <svg
+          viewBox="0 0 1280 520"
+          preserveAspectRatio="xMaxYMid slice"
+          className="h-full w-full"
+        >
+          <TraceLayer
+            traces={DESKTOP_TRACES}
+            nodes={DESKTOP_NODES}
+            prefersReducedMotion={prefersReducedMotion}
+            dotRadius={2.6}
+            nodeRadius={2.5}
           />
-        ))}
-      </svg>
+        </svg>
+      </div>
     </div>
   );
 }
