@@ -37,6 +37,16 @@ export const contributions: ContributionItem[] = [
       "Actively contributing ongoing feature enhancements and admin UX improvements to a senior UPLB DIC engineer's Filament v3–v5 resource dashboard builder package—including dashboard sections, grouped summary tables, per-widget filters, and responsive container grids with zero host Tailwind classes.",
     pullRequests: [
       {
+        number: '#8',
+        title: 'feat(models): add publishable excluded_models config, wildcard matching, and insights:exclude-models command',
+        status: 'Merged',
+        date: 'Dec 10, 2026',
+        url: 'https://github.com/Darkify19/filament-insights/pull/8',
+        highlights: [
+          'Ensure that developers can exclude certain models from being published to the dashboard composer by adding a new `excluded_models` configuration option, which supports wildcard matching for model namespaces.',
+        ],
+      },
+      {
         number: '#6',
         title: 'feat(insights): multi-tab dashboard builder, editorial blocks, multi-model templates, design studio, and skeletal loading',
         status: 'Merged',
