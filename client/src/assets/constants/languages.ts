@@ -30,6 +30,7 @@ import {
   SiNginx,
   SiPm2,
   SiRustfs,
+  SiHostinger,
 } from 'react-icons/si';
 import { DiMsqlServer, DiMysql, DiRedis } from 'react-icons/di';
 import { AiFillOpenAI } from 'react-icons/ai';
@@ -85,6 +86,7 @@ export const toolIcons: IconProps[] = [
   { icon: SiPm2, iconLanguage: 'PM2', category: 'Infrastructure & Tools' },
   { icon: SiRustfs, iconLanguage: 'RustFs', category: 'Infrastructure & Tools' },
   { icon: SiFilament, iconLanguage: 'Filament', category: 'Infrastructure & Tools' },
+  { icon: SiHostinger, iconLanguage: 'Hostinger', category: 'Infrastructure & Tools' },
 ];
 
 export const allStackIcons: IconProps[] = [

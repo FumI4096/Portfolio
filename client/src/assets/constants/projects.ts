@@ -30,6 +30,7 @@ import {
   SiSocketdotio,
   SiPrisma,
   SiPm2,
+  SiHostinger,
 } from 'react-icons/si';
 import { RiTailwindCssFill } from 'react-icons/ri';
 import { AiOutlineOpenAI } from 'react-icons/ai';
@@ -88,7 +89,7 @@ export const projects: ProjectProps[] = [
       'Built Kafka-filtered data retrieval flows syncing personnel, appointments, and academic units seamlessly',
       'Designed a raw submission approval-path module supporting multi-level review across contributors and committees',
       'Engineered Faculty Service Record (FSR) and REPS Service Record (RSR) modules computing unit credits across published research, course workload, and institutional contributions',
-      'Built with Laravel, Filament, PostgreSQL, and Dockerized local/production workflows',
+      'Built with Laravel, Filament, PostgreSQL, and Supervisor for Kafka-filtered background jobs, deployed on Ubuntu VM with Nginx reverse proxy',
     ],
     stack: [
       { icon: FaLaravel, label: 'Laravel' },
@@ -142,12 +143,11 @@ export const projects: ProjectProps[] = [
     description:
       'Gamified real-time live party and icebreaker platform featuring 4 server-authoritative Socket.IO multiplayer games with zero-login guest play.',
     overview:
-      'Built for UPLB DIC (playpulse.uplb.edu.ph) as a one-screen, everyone-plays multiplayer platform hosting Quiz Bee, Human Bingo (with live camera Polaroid Wall), Draw Me (HTML5 Canvas sketch-and-guess), and Built Different. Architected around server-authoritative Socket.IO game engines, dual-token JWT host auth, Redis-backed layered rate limiting, and Docker + PM2 + Nginx VM deployment.',
+      'Built for occupational events among UPLB departments and offices as a one-screen, everyone-plays multiplayer platform hosting Quiz Bee, Human Bingo (with live camera Polaroid Wall), Draw Me (HTML5 Canvas sketch-and-guess), and Built Different. Architected around server-authoritative Socket.IO game engines, dual-token JWT host auth, Redis-backed layered rate limiting, and Docker + PM2 + Nginx VM deployment.',
     highlights: [
-      'Engineered 4 server-authoritative Socket.IO multiplayer games (Quiz Bee, Human Bingo, Draw Me, Built Different) with 60-second reconnection grace periods and Host Lock/Kick controls',
-      'Implemented team-controlled host auth using 15m Access JWTs, rotating 7d HttpOnly Refresh Tokens with reuse revocation, allowlisted Google OAuth, and zero-login guest room joins',
-      'Built Redis-backed tiered HTTP rate limiters (NAT-friendly room joins + strict login brute-force protection) alongside per-socket token bucket throttling',
-      'Deployed to production VM with Dockerized PostgreSQL (Prisma) and Redis, PM2-managed API/client processes, host Nginx reverse proxy, and Vitest multi-socket integration tests',
+      'Added 4 server-authoritative Socket.IO multiplayer games (Quiz Bee, Human Bingo, Draw Me, Built Different)',
+      'Implemented authenticated JWTs, rotating HttpOnly Refresh Tokens with reuse revocation, and an accessible guest room joins',
+      'Deployed to production VM and Hostinger with Dockerized PostgreSQL (Prisma) and Redis, PM2-managed API/client processes, and host Nginx reverse proxy',
     ],
     stack: [
       { icon: FaReact, label: 'React' },
@@ -159,6 +159,7 @@ export const projects: ProjectProps[] = [
       { icon: DiRedis, label: 'Redis' },
       { icon: FaDocker, label: 'Docker' },
       { icon: SiPm2, label: 'PM2' },
+      { icon: SiHostinger, label: 'Hostinger' }
     ],
     metric: '4 Live Games',
     repoNote: 'Private · DIC-ISDS (UPLB DIC)',
@@ -248,7 +249,6 @@ export const projects: ProjectProps[] = [
     highlights: [
       'Discord OAuth2 authentication with role-gated authorization for verified staff members',
       'PostgreSQL-backed staff directory, activity tracking, and synchronized bot commands',
-      'Clean server-rendered portal interface designed for fast operational triage',
     ],
     stack: [
       { icon: FaLaravel, label: 'Laravel' },
@@ -355,7 +355,6 @@ export const projects: ProjectProps[] = [
     overview:
       'Python desktop application connected to Microsoft SQL Server for structured employee onboarding, administrative role assignment, leave filing, and automated salary computation.',
     highlights: [
-      'Role-based employee registration and departmental classification workflows',
       'Integrated leave-filing queue and payroll deduction/benefit computation',
       'Structured MS SQL Server schema ensuring reliable financial record storage',
     ],
