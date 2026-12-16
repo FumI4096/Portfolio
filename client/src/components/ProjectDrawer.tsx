@@ -104,10 +104,16 @@ export default function ProjectDrawer({
                       {project.metric}
                     </span>
                   )}
-                  {project.ongoingProject && (
+                  {project.status === 'ongoing' && (
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-border bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-accent">
                       <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                       In Development
+                    </span>
+                  )}
+                  {project.status === 'maintaining' && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      Maintaining
                     </span>
                   )}
                 </div>

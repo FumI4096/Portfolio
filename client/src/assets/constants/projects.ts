@@ -40,6 +40,7 @@ import { IconType } from 'react-icons';
 import { ProjectVisualType } from '../../components/ProjectVisual';
 
 export type ProjectCategory = 'Systems' | 'SDK';
+export type ProjectStatus = 'ongoing' | 'maintaining';
 
 export interface ProjectStackItem {
   icon: IconType;
@@ -69,7 +70,7 @@ export interface ProjectProps {
   installCommand?: string;
   metric?: string;
   repoNote?: string;
-  ongoingProject?: boolean;
+  status?: ProjectStatus;
 }
 
 export const projects: ProjectProps[] = [
@@ -84,11 +85,11 @@ export const projects: ProjectProps[] = [
     description:
       'Management information system for UPLB CFNR featuring document workflows, Kafka personnel retrievals, committee approval paths, and FSR workload computation.',
     overview:
-      'Engineered for the University of the Philippines Los Baños — College of Forestry and Natural Resources (CFNR) under UPLB DIC. Unifies institutional document management, real-time Kafka-filtered retrievals across personnel, appointments, and units, multi-stage contributor/committee approval queues, and automated Faculty Service Record (FSR) workload computation.',
+      'Created for the University of the Philippines Los Baños — College of Forestry and Natural Resources (CFNR) under UPLB DIC. Unifies institutional document management, real-time Kafka-filtered retrievals across personnel, appointments, and units, multi-stage contributor/committee approval queues, and automated Faculty Service Record (FSR) workload computation.',
     highlights: [
       'Built Kafka-filtered data retrieval flows syncing personnel, appointments, and academic units seamlessly',
       'Designed a raw submission approval-path module supporting multi-level review across contributors and committees',
-      'Engineered Faculty Service Record (FSR) and REPS Service Record (RSR) modules computing unit credits across published research, course workload, and institutional contributions',
+      'Featuring Faculty Service Record (FSR) and REPS Service Record (RSR) modules computing unit credits across published research, course workload, and institutional contributions',
       'Built with Laravel, Filament, PostgreSQL, and Supervisor for Kafka-filtered background jobs, deployed on Ubuntu VM with Nginx reverse proxy',
     ],
     stack: [
@@ -101,6 +102,7 @@ export const projects: ProjectProps[] = [
       { icon: FaDocker, label: 'Docker' },
     ],
     repoNote: 'Internal · UPLB DIC System',
+    status: 'maintaining',
   },
   {
     id: 'uplb-cls',
@@ -115,7 +117,8 @@ export const projects: ProjectProps[] = [
     overview:
       'Core institutional observability and audit logging infrastructure developed for UPLB Digital Innovation Center. Standardizes how distributed university applications emit, transport, validate, and retain structured activity logs through an event-driven Kafka backbone.',
     highlights: [
-      'Event-driven Kafka ingestion pipeline collecting 21,000+ structured logs across UPLB applications via the mimon/kafka-logger SDK',
+      'Event-driven Kafka ingestion pipeline collecting 40,000+ structured logs across UPLB applications via the mimon/kafka-logger SDK',
+      'Built an internal Log Ingestion API secured by CLS-issued authoritative API keys so non-Laravel campus apps can authenticate and push structured logs',
       'Implemented micro-batch ingestion and database partitioning for high-throughput query and storage optimization',
       'Built a monthly Parquet export module preserving cold-storage audit archives in RustFS object storage',
     ],
@@ -130,7 +133,7 @@ export const projects: ProjectProps[] = [
     ],
     metric: '40K+ logs',
     repoNote: 'Internal · UPLB DIC Infrastructure',
-    ongoingProject: true,
+    status: 'ongoing',
   },
   {
     id: 'play-pulse',
@@ -143,10 +146,9 @@ export const projects: ProjectProps[] = [
     description:
       'Gamified real-time live party and icebreaker platform featuring 4 server-authoritative Socket.IO multiplayer games with zero-login guest play.',
     overview:
-      'Built for occupational events among UPLB departments and offices as a one-screen, everyone-plays multiplayer platform hosting Quiz Bee, Human Bingo (with live camera Polaroid Wall), Draw Me (HTML5 Canvas sketch-and-guess), and Built Different. Architected around server-authoritative Socket.IO game engines, dual-token JWT host auth, Redis-backed layered rate limiting, and Docker + PM2 + Nginx VM deployment.',
+      'Built for occupational events among UPLB departments and offices as a one-screen, everyone-plays multiplayer platform hosting Quiz Bee, Human Bingo (selfie-based), Draw Me (HTML5 Canvas sketch-and-guess), and Built Different. Built around server-authoritative Socket.IO game engines, and Docker + PM2 + Nginx VM deployment.',
     highlights: [
-      'Added 4 server-authoritative Socket.IO multiplayer games (Quiz Bee, Human Bingo, Draw Me, Built Different)',
-      'Implemented authenticated JWTs, rotating HttpOnly Refresh Tokens with reuse revocation, and an accessible guest room joins',
+      'Implemented authenticated JWTs, rotating HttpOnly Refresh Tokens with reuse revocation, and accessible guest room joins',
       'Deployed to production VM and Hostinger with Dockerized PostgreSQL (Prisma) and Redis, PM2-managed API/client processes, and host Nginx reverse proxy',
     ],
     stack: [
@@ -161,9 +163,9 @@ export const projects: ProjectProps[] = [
       { icon: SiPm2, label: 'PM2' },
       { icon: SiHostinger, label: 'Hostinger' }
     ],
-    metric: '4 Live Games',
+    metric: '90+ Users',
     repoNote: 'Private · DIC-ISDS (UPLB DIC)',
-    ongoingProject: true,
+    status: 'maintaining',
   },
   {
     id: 'kafka-logger',
@@ -232,7 +234,7 @@ export const projects: ProjectProps[] = [
         href: 'https://github.com/FumI4096/kafka-filter',
       },
     ],
-    ongoingProject: true,
+    status: 'ongoing',
   },
   {
     id: 'yakuza-platform',
