@@ -345,6 +345,150 @@ export const PIPELINE_SCENARIOS: HldScenario[] = [
     ],
   },
   {
+    id: 'playpulse',
+    tab: 'PlayPulse',
+    title: 'How 90+ Campus Players Play Live Together',
+    defaultNodeId: 'ws-hub',
+    tiers: [
+      {
+        layout: 'pair',
+        nodes: [
+          {
+            id: 'host-screen',
+            label: 'Host Big Screen',
+            sublabel: 'Projector & room controls',
+            icon: Monitor,
+            plainWhat:
+              'The event host projects one main screen showing the 6-character room code, live leaderboard, countdown timers, and Polaroid selfie wall for everyone in the room.',
+            plainImpact:
+              'Turns any campus hall or projector into an interactive game show with Lock/Kick controls.',
+            flowNote: 'Controls rounds → Live WebSocket Hub',
+            techSummary:
+              'React + Vite host console authenticated via Access JWT.',
+            stack: ['React', 'Vite', 'TypeScript', 'JWT Auth'],
+            payload: {
+              role: 'host',
+              room_code: 'K7M9XP',
+              auth: 'jwt+httponly_refresh',
+              locked: false,
+            },
+          },
+          {
+            id: 'campus-players',
+            label: 'Campus Players',
+            sublabel: 'Phones · zero login',
+            icon: Smartphone,
+            plainWhat:
+              'Over 90 users across campus joined straight from their phones in seconds by entering the room code—no account sign-up or app download required.',
+            plainImpact:
+              'Removes onboarding friction so an entire crowd can jump into a live lobby at once.',
+            flowNote: 'Sends answers, selfies & sketches → Live WebSocket Hub',
+            techSummary:
+              'Clients holding a persistent playerSessionToken for seamless 60-second Wi-Fi drop recovery.',
+            stack: ['React', 'Tailwind CSS', 'HTML5 Canvas'],
+            payload: {
+              role: 'guest_player',
+              active_users: '90+',
+              session_grace_sec: 60,
+              login_required: false,
+            },
+          },
+        ],
+      },
+      {
+        layout: 'bus',
+        nodes: [
+          {
+            id: 'ws-hub',
+            label: 'Live WebSocket Hub · Socket.IO',
+            sublabel: 'Open 2-way channel · instant sync for 90+ users',
+            icon: Radio,
+            plainWhat:
+              'Unlike normal websites that only update when you refresh, a WebSocket keeps a live two-way phone line open between the server and every player—so scores, drawings, and buzz-ins appear on all 90+ screens in milliseconds.',
+            plainImpact:
+              'Keeps everyone perfectly in sync on campus Wi-Fi without page reloads or laggy polling.',
+            flowNote: 'Syncs Host & 90+ Players ↔ Game Engines, Redis Guard & Database',
+            techSummary:
+              'Server-authoritative Node.js + Express + Socket.IO real-time gateway behind host Nginx reverse proxy and PM2 process management.',
+            stack: ['Socket.IO', 'Node.js', 'Express', 'PM2', 'Nginx'],
+            payload: {
+              transport: 'websocket',
+              concurrent_users: '90+',
+              authoritative: 'server',
+              event: 'room:state_broadcast',
+            },
+          },
+        ],
+      },
+      {
+        layout: 'triple',
+        nodes: [
+          {
+            id: 'game-engines',
+            label: '4 Game Engines',
+            sublabel: 'Quiz, Bingo, Draw, Survive',
+            icon: Gamepad2,
+            plainWhat:
+              'Runs the rules, timers, streak bonuses, masked word hints, and elimination rounds on the server so nobody can cheat by tweaking their browser.',
+            plainImpact:
+              'Guarantees fair scoring and smooth turn rotation across Quiz Bee, Human Bingo, Draw Me, and Built Different.',
+            flowNote: 'Computes scores & rounds → Broadcasts via WebSocket Hub',
+            techSummary:
+              'Modular TypeScript game state machines with profanity filtering, speed multipliers, and Vitest multi-socket integration tests.',
+            stack: ['TypeScript', 'Socket.IO Rooms', 'Vitest'],
+            payload: {
+              games: 'quiz|bingo|draw|survive',
+              profanity_filter: true,
+              turn_sync: 'server_timer',
+            },
+          },
+          {
+            id: 'redis-guard',
+            label: 'Redis Guard & State',
+            sublabel: 'Anti-spam & 60s reconnect',
+            icon: ShieldCheck,
+            plainWhat:
+              'Protects the event from accidental button-mashing or traffic spikes on shared campus Wi-Fi, while holding a player’s spot for 60 seconds if their signal drops.',
+            plainImpact:
+              'Kept the live campus session stable even when 90+ phones joined from the same network.',
+            flowNote: 'Throttles bursts & preserves live player sessions',
+            techSummary:
+              'Dockerized Redis backing NAT-friendly tiered HTTP rate limiters, per-socket token bucket throttling, and reconnect grace windows.',
+            stack: ['Redis', 'Token Bucket', 'Docker'],
+            payload: {
+              http_limiter: 'nat_friendly',
+              socket_throttle: 'token_bucket',
+              reconnect_window_sec: 60,
+            },
+          },
+          {
+            id: 'playpulse-db',
+            label: 'PostgreSQL & Prisma',
+            sublabel: 'Decks, hosts & scores',
+            icon: Database,
+            plainWhat:
+              'Stores reusable question decks, team host accounts, and game history so organizers can run future campus events in one click.',
+            plainImpact:
+              'Keeps custom quiz packs and host credentials organized and ready for every event.',
+            flowNote: 'Persists custom decks & host accounts',
+            techSummary:
+              'Dockerized PostgreSQL database managed via Prisma ORM with schema migrations and environment-backed team host seeding.',
+            stack: ['PostgreSQL', 'Prisma', 'Docker'],
+            payload: {
+              orm: 'prisma',
+              storage: 'decks|hosts|sessions',
+              deployment: 'docker_vm+hostinger',
+            },
+          },
+        ],
+      },
+    ],
+    connectors: [
+      { shape: 'split-2', label: 'Open 2-way WebSocket connections' },
+      { shape: 'bus-fan-out-3', label: 'Runs rules, protects traffic & saves' },
+    ],
+  },
+  {
     id: 'kiddoreads',
     tab: 'KidDoReads',
     title: 'How Grade 3 Students Practice Reading',
