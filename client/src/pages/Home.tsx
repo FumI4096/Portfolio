@@ -44,7 +44,7 @@ const METRICS = [
   {
     label: 'CLS Telemetry',
     value: '40K+ Logs',
-    detail: 'Ingested via Kafka & mimon/kafka-logger',
+    detail: 'Ingested via Kafka, SDK & Internal API',
   },
   {
     label: 'Shipped Systems',
