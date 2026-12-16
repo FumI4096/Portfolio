@@ -43,7 +43,7 @@ const METRICS = [
   },
   {
     label: 'CLS Telemetry',
-    value: '21K+ Logs',
+    value: '40K+ Logs',
     detail: 'Ingested via Kafka & mimon/kafka-logger',
   },
   {

@@ -128,7 +128,7 @@ export const projects: ProjectProps[] = [
       { icon: DiRedis, label: 'Redis' },
       { icon: FaDocker, label: 'Docker' },
     ],
-    metric: '21K+ logs',
+    metric: '40K+ logs',
     repoNote: 'Internal · UPLB DIC Infrastructure',
     ongoingProject: true,
   },

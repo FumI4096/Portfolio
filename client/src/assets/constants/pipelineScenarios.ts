@@ -57,7 +57,7 @@ export const PIPELINE_SCENARIOS: HldScenario[] = [
   {
     id: 'uplb-cls',
     tab: 'UPLB CLS',
-    title: 'How UPLB Tracks 21K+ System Events',
+    title: 'How UPLB Tracks 40K+ System Events',
     defaultNodeId: 'kafka-broker',
     tiers: [
       {
@@ -136,12 +136,12 @@ export const PIPELINE_SCENARIOS: HldScenario[] = [
           {
             id: 'cls-ingestor',
             label: 'Live Search DB',
-            sublabel: '21K+ instant logs',
+            sublabel: '40K+ instant logs',
             icon: Database,
             plainWhat:
               'Stores recent campus activity logs in an organized searchable database so IT admins can troubleshoot issues or verify actions in seconds.',
             plainImpact:
-              'Already powers fast lookup across 21,000+ real structured campus events.',
+              'Already powers fast lookup across 40,000+ real structured campus events.',
             flowNote: 'Receives from Message Queue → Powers Admin Dashboard',
             techSummary:
               'Micro-batched PostgreSQL ingestor using database partitioning for fast multi-filter Log Explorer queries.',
