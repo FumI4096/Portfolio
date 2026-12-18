@@ -60,10 +60,6 @@ export default function ContributionCard({ contribution }: ContributionCardProps
                 <span>{contribution.visibility}</span>
               </span>
             </div>
-
-            <p className="mt-1.5 font-mono text-xs text-ink-muted">
-              {contribution.role}
-            </p>
           </div>
 
           {/* Upstream & Fork Quick Links */}

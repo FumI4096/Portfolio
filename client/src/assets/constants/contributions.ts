@@ -12,7 +12,6 @@ export interface ContributionItem {
   id: string;
   owner: string;
   repo: string;
-  role: string;
   visibility: 'Public Repo · UPLB DIC' | 'Private Repo · UPLB DIC';
   isPrivate?: boolean;
   upstreamUrl: string;
@@ -28,13 +27,12 @@ export const contributions: ContributionItem[] = [
     id: 'filament-insights',
     owner: 'Darkify19',
     repo: 'filament-insights',
-    role: 'Active Contributor · UPLB DIC Dashboard Builder',
     visibility: 'Public Repo · UPLB DIC',
     upstreamUrl: 'https://github.com/Darkify19/filament-insights',
     forkLabel: 'mimon-112/filament-insights',
     forkUrl: 'https://github.com/mimon-112/filament-insights',
     summary:
-      "Actively contributing ongoing feature enhancements and admin UX improvements to a senior UPLB DIC engineer's Filament v3–v5 resource dashboard builder package—including dashboard sections, grouped summary tables, per-widget filters, and responsive container grids with zero host Tailwind classes.",
+      "Actively contributing ongoing feature enhancements to a senior UPLB DIC engineer's Filament v3–v5 resource dashboard builder package—including dashboard sections, grouped summary tables, and per-widget filters",
     pullRequests: [
       {
         number: '#8',
@@ -103,7 +101,6 @@ export const contributions: ContributionItem[] = [
     id: 'uplb-salarydocs',
     owner: 'Jicoy',
     repo: 'uplb-salarydocs',
-    role: 'Enterprise Contributor · UPLB DIC',
     visibility: 'Private Repo · UPLB DIC',
     isPrivate: true,
     upstreamUrl: 'https://github.com/Jicoy/uplb-salarydocs/pull/1',
