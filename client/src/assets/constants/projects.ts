@@ -7,7 +7,7 @@ import TrackhubImg from '../images/trackhubimg.jpg';
 import HarbestImg from '../images/harbestimg.jpg';
 import PmsImage from '../images/pmsimage.jpg';
 
-import { FiGithub, FiPackage } from 'react-icons/fi';
+import { FiBookOpen, FiGithub, FiPackage } from 'react-icons/fi';
 import { DiMsqlServer, DiMysql, DiRedis } from 'react-icons/di';
 import {
   FaJava,
@@ -201,6 +201,11 @@ export const projects: ProjectProps[] = [
         label: 'Packagist',
         href: 'https://packagist.org/packages/mimon/kafka-logger',
       },
+      {
+        icon: FiBookOpen,
+        label: 'Docs',
+        href: 'https://fumi4096.github.io/Kafka-docs/#kafka-logger',
+      },
     ],
   },
   {
@@ -232,6 +237,16 @@ export const projects: ProjectProps[] = [
         icon: FiGithub,
         label: 'GitHub',
         href: 'https://github.com/FumI4096/kafka-filter',
+      },
+      {
+        icon: FiPackage,
+        label: 'Packagist',
+        href: 'https://packagist.org/packages/mimon/kafka-filter',
+      },
+      {
+        icon: FiBookOpen,
+        label: 'Docs',
+        href: 'https://fumi4096.github.io/Kafka-docs/#kafka-filter',
       },
     ],
     status: 'ongoing',
