@@ -1,6 +1,7 @@
 import CfnrImg from '../images/cfnrlegacy.png';
 import ClsImg from '../images/uplbcls.png';
 import PlayPulseImg from '../images/playpulse.jpg';
+import PrimoImg from '../images/primo.jpg';
 import OculaImg from '../images/ocula.jpg';
 import YzImg from '../images/yzplatform.png';
 import KdrImg from '../images/kdrimg.png';
@@ -37,6 +38,8 @@ import {
   SiPytorch,
   SiOnnx,
   SiHuggingface,
+  SiFastapi,
+  SiGooglegemini,
 } from 'react-icons/si';
 import { RiTailwindCssFill } from 'react-icons/ri';
 import { AiOutlineOpenAI } from 'react-icons/ai';
@@ -81,8 +84,39 @@ export interface ProjectProps {
 
 export const projects: ProjectProps[] = [
   {
-    id: 'ocula',
+    id: 'primo',
     index: '01',
+    title: 'Primo',
+    year: '2026',
+    role: 'Creator & AI Agent Developer',
+    category: 'Systems',
+    picture: PrimoImg,
+    description:
+      'A personal companion AI agent combining an expressive simulated robot body with multimodal webcam vision, neural voice, persistent memory, and web research.',
+    overview:
+      'Built as the software foundation for a future Raspberry Pi companion robot, accessible via a web dashboard and CLI. Pairs animated expressions, movement, and obstacle awareness with hands-free voice, camera vision, and local file tools.',
+    highlights: [
+      'Expressive companion body simulation with animated eyes, head servos, room radar, and boundary reflexes ready for Raspberry Pi hardware',
+      'Multimodal webcam vision, neural voice synthesis, and hands-free conversation mode alongside sandboxed file exploration and web research',
+    ],
+    stack: [
+      { icon: FaPython, label: 'Python' },
+      { icon: SiFastapi, label: 'FastAPI' },
+      { icon: SiGooglegemini, label: 'Gemini API' },
+      { icon: LuSpeech, label: 'Edge TTS' },
+    ],
+    links: [
+      {
+        icon: FiGithub,
+        label: 'GitHub',
+        href: 'https://github.com/FumI4096/Primo',
+      },
+    ],
+    status: 'ongoing',
+  },
+  {
+    id: 'ocula',
+    index: '02',
     title: 'Ocula',
     year: '2026',
     role: 'Creator & Computer Vision / ML Engineer',
@@ -127,7 +161,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'cfnr-legacy',
-    index: '02',
+    index: '03',
     title: 'CFNR Legacy',
     year: '2026',
     role: 'Full-Stack Developer · UPLB DIC',
@@ -157,7 +191,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'uplb-cls',
-    index: '03',
+    index: '04',
     title: 'UPLB CLS',
     year: '2026',
     role: 'Backend & Messaging Engineer · UPLB DIC',
@@ -188,7 +222,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'play-pulse',
-    index: '04',
+    index: '05',
     title: 'PlayPulse',
     year: '2026',
     role: 'Full-Stack & Real-Time Engineer · UPLB DIC',
@@ -220,7 +254,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'kafka-logger',
-    index: '05',
+    index: '06',
     title: 'mimon/kafka-logger',
     year: '2026',
     role: 'Package Author · Packagist SDK',
@@ -261,7 +295,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'kafka-filter',
-    index: '06',
+    index: '07',
     title: 'mimon/kafka-filter',
     year: '2026',
     role: 'Package Author · Filament Plugin & SDK',
@@ -304,7 +338,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'yakuza-platform',
-    index: '07',
+    index: '08',
     title: 'Yakuza Platform',
     year: '2026',
     role: 'Backend & Bot Engineer',
@@ -326,7 +360,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'kiddoreads',
-    index: '08',
+    index: '09',
     title: 'KidDoReads',
     year: '2025',
     role: 'Lead Developer · Capstone',
@@ -351,7 +385,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'trackhub',
-    index: '09',
+    index: '10',
     title: 'TrackHub',
     year: '2024',
     role: 'Android Developer',
@@ -383,7 +417,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'harbest',
-    index: '10',
+    index: '11',
     title: 'HarBest',
     year: '2024',
     role: 'Software Developer',
@@ -412,7 +446,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'payroll-system',
-    index: '11',
+    index: '12',
     title: 'Payroll System',
     year: '2024',
     role: 'Software Developer',

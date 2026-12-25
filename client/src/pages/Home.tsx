@@ -55,7 +55,7 @@ const METRICS = [
   },
   {
     label: 'Shipped Systems',
-    value: '11 Projects',
+    value: '12 Projects',
     detail: 'Enterprise MIS, SDKs & Full-Stack',
   },
   {
