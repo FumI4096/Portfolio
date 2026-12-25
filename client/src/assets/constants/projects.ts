@@ -34,6 +34,8 @@ import {
   SiHostinger,
   SiVite,
   SiWebgl,
+  SiPytorch,
+  SiOnnx,
 } from 'react-icons/si';
 import { RiTailwindCssFill } from 'react-icons/ri';
 import { AiOutlineOpenAI } from 'react-icons/ai';
@@ -82,17 +84,17 @@ export const projects: ProjectProps[] = [
     index: '01',
     title: 'Ocula',
     year: '2026',
-    role: 'Creator & Computer Vision Engineer',
+    role: 'Creator & Computer Vision / ML Engineer',
     category: 'Systems',
     picture: OculaImg,
     description:
-      'A browser-based fatigue detector powered by MediaPipe Face Landmarker, EAR, and PERCLOS for real-time ocular fatigue monitoring and recovery prompts.',
+      'A browser-based dual-engine fatigue detector combining MediaPipe Face Landmarker (EAR/PERCLOS) with a custom INT8 MobileNetV2 ONNX CNN for real-time ocular fatigue classification.',
     overview:
-      'Real-time ocular fatigue monitor running entirely inside the browser via WebGL/WASM—no video frames ever leave the device. Tracks eyelid geometry, blink rhythm, and posture with a webcam-free Demo Mode.',
+      'Real-time ocular fatigue monitor running entirely inside the browser via WebGL/WASM and ONNX Runtime Web—no video frames ever leave the device. Users can toggle live between landmark geometry and a PyTorch-trained MobileNetV2 eye classifier, complete with a webcam-free Demo Mode.',
     highlights: [
-      'An in-browser tracking via Google MediaPipe Face Landmarker (478 facial landmarks) and WebGL/WASM',
-      'Combines 5s personal calibration, Eye Aspect Ratio (EAR), 60s PERCLOS, blink rhythm, and head pitch into a 0–100 Fatigue Index',
-      'Built-in false-positive defenses (smile gating & intentional rest detection) with gentle 20-20-20 recovery prompts',
+      'Dual-engine in-browser tracking: Google MediaPipe Face Landmarker (478 landmarks) + live toggleable INT8 MobileNetV2 ONNX CNN (2.32 MB)',
+      'Transfer-learned MobileNetV2 in PyTorch on the MRL Eye Dataset (subject-grouped split), reaching 97.03% accuracy, 97.05% F1, and 0.9965 ROC-AUC',
+      'Combines 5s personal calibration, EAR, 60s PERCLOS, blink rhythm, and false-positive defenses (smile gating & intentional rest) with 20-20-20 recovery prompts',
     ],
     stack: [
       { icon: FaReact, label: 'React' },
@@ -100,6 +102,8 @@ export const projects: ProjectProps[] = [
       { icon: SiVite, label: 'Vite' },
       { icon: RiTailwindCssFill, label: 'Tailwind CSS' },
       { icon: SiWebgl, label: 'MediaPipe · WebGL' },
+      { icon: SiPytorch, label: 'PyTorch' },
+      { icon: SiOnnx, label: 'ONNX Runtime Web' },
     ],
     links: [
       {
@@ -113,7 +117,7 @@ export const projects: ProjectProps[] = [
         href: 'https://fumi4096.github.io/Ocula/',
       },
     ],
-    status: 'ongoing',
+    status: 'maintaining',
   },
   {
     id: 'cfnr-legacy',
