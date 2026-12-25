@@ -1,13 +1,14 @@
 import CfnrImg from '../images/cfnrlegacy.png';
 import ClsImg from '../images/uplbcls.png';
 import PlayPulseImg from '../images/playpulse.jpg';
+import OculaImg from '../images/ocula.jpg';
 import YzImg from '../images/yzplatform.png';
 import KdrImg from '../images/kdrimg.png';
 import TrackhubImg from '../images/trackhubimg.jpg';
 import HarbestImg from '../images/harbestimg.jpg';
 import PmsImage from '../images/pmsimage.jpg';
 
-import { FiBookOpen, FiGithub, FiPackage } from 'react-icons/fi';
+import { FiExternalLink, FiGithub, FiPackage } from 'react-icons/fi';
 import { DiMsqlServer, DiMysql, DiRedis } from 'react-icons/di';
 import {
   FaJava,
@@ -31,6 +32,8 @@ import {
   SiPrisma,
   SiPm2,
   SiHostinger,
+  SiVite,
+  SiWebgl,
 } from 'react-icons/si';
 import { RiTailwindCssFill } from 'react-icons/ri';
 import { AiOutlineOpenAI } from 'react-icons/ai';
@@ -75,8 +78,46 @@ export interface ProjectProps {
 
 export const projects: ProjectProps[] = [
   {
-    id: 'cfnr-legacy',
+    id: 'ocula',
     index: '01',
+    title: 'Ocula',
+    year: '2026',
+    role: 'Creator & Computer Vision Engineer',
+    category: 'Systems',
+    picture: OculaImg,
+    description:
+      'Privacy-first browser ocular fatigue detector powered by MediaPipe Face Landmarker, EAR, and PERCLOS running 100% on-device.',
+    overview:
+      'Real-time ocular fatigue monitor running entirely inside the browser via WebGL/WASM—no video frames ever leave the device. Tracks eyelid geometry, blink rhythm, and posture with a webcam-free Demo Mode.',
+    highlights: [
+      '100% local in-browser tracking via Google MediaPipe Face Landmarker (478 facial landmarks) and WebGL/WASM',
+      'Combines 5s personal calibration, Eye Aspect Ratio (EAR), 60s PERCLOS, blink rhythm, and head pitch into a 0–100 Fatigue Index',
+      'Built-in false-positive defenses (smile gating & intentional rest detection) with gentle 20-20-20 recovery prompts',
+    ],
+    stack: [
+      { icon: FaReact, label: 'React' },
+      { icon: SiTypescript, label: 'TypeScript' },
+      { icon: SiVite, label: 'Vite' },
+      { icon: RiTailwindCssFill, label: 'Tailwind CSS' },
+      { icon: SiWebgl, label: 'MediaPipe · WebGL' },
+    ],
+    links: [
+      {
+        icon: FiGithub,
+        label: 'GitHub',
+        href: 'https://github.com/FumI4096/Ocula',
+      },
+      {
+        icon: FiExternalLink,
+        label: 'Live Demo',
+        href: 'https://fumi4096.github.io/Ocula/',
+      },
+    ],
+    status: 'ongoing',
+  },
+  {
+    id: 'cfnr-legacy',
+    index: '02',
     title: 'CFNR Legacy',
     year: '2026',
     role: 'Full-Stack Developer · UPLB DIC',
@@ -106,7 +147,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'uplb-cls',
-    index: '02',
+    index: '03',
     title: 'UPLB CLS',
     year: '2026',
     role: 'Backend & Messaging Engineer · UPLB DIC',
@@ -137,7 +178,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'play-pulse',
-    index: '03',
+    index: '04',
     title: 'PlayPulse',
     year: '2026',
     role: 'Full-Stack & Real-Time Engineer · UPLB DIC',
@@ -169,7 +210,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'kafka-logger',
-    index: '04',
+    index: '05',
     title: 'mimon/kafka-logger',
     year: '2026',
     role: 'Package Author · Packagist SDK',
@@ -202,7 +243,7 @@ export const projects: ProjectProps[] = [
         href: 'https://packagist.org/packages/mimon/kafka-logger',
       },
       {
-        icon: FiBookOpen,
+        icon: FiExternalLink,
         label: 'Docs',
         href: 'https://fumi4096.github.io/Kafka-docs/#kafka-logger',
       },
@@ -210,7 +251,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'kafka-filter',
-    index: '05',
+    index: '06',
     title: 'mimon/kafka-filter',
     year: '2026',
     role: 'Package Author · Filament Plugin & SDK',
@@ -244,7 +285,7 @@ export const projects: ProjectProps[] = [
         href: 'https://packagist.org/packages/mimon/kafka-filter',
       },
       {
-        icon: FiBookOpen,
+        icon: FiExternalLink,
         label: 'Docs',
         href: 'https://fumi4096.github.io/Kafka-docs/#kafka-filter',
       },
@@ -253,7 +294,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'yakuza-platform',
-    index: '06',
+    index: '07',
     title: 'Yakuza Platform',
     year: '2026',
     role: 'Backend & Bot Engineer',
@@ -275,7 +316,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'kiddoreads',
-    index: '07',
+    index: '08',
     title: 'KidDoReads',
     year: '2025',
     role: 'Lead Developer · Capstone',
@@ -300,7 +341,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'trackhub',
-    index: '08',
+    index: '09',
     title: 'TrackHub',
     year: '2024',
     role: 'Android Developer',
@@ -332,7 +373,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'harbest',
-    index: '09',
+    index: '10',
     title: 'HarBest',
     year: '2024',
     role: 'Software Developer',
@@ -361,7 +402,7 @@ export const projects: ProjectProps[] = [
   },
   {
     id: 'payroll-system',
-    index: '10',
+    index: '11',
     title: 'Payroll System',
     year: '2024',
     role: 'Software Developer',
