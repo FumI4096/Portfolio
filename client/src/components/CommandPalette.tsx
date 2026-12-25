@@ -236,6 +236,16 @@ export default function CommandPalette({
             'https://ph.jobstreet.com/profiles/seimonelias-maiquez-55hrpd28kq'
           ),
       },
+      {
+        id: 'action-huggingface',
+        group: 'Actions',
+        label: 'Copy Hugging Face Profile URL',
+        hint: 'Fumiipo2',
+        keywords: 'huggingface hf ml models ai fumiipo2 copy link social',
+        icon: 'copy',
+        action: () =>
+          copyValue('action-huggingface', 'https://huggingface.co/Fumiipo2'),
+      },
     ];
 
     return [...navItems, ...projectItems, ...actionItems];

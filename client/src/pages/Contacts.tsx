@@ -40,6 +40,11 @@ const DIRECT_CHANNELS = [
     label: 'JobStreet',
     href: 'https://ph.jobstreet.com/profiles/seimonelias-maiquez-55hrpd28kq',
   },
+  {
+    id: 'huggingface',
+    label: 'Hugging Face',
+    href: 'https://huggingface.co/Fumiipo2',
+  },
 ];
 
 function getPhilippineTime(): string {

@@ -10,4 +10,5 @@ I'm **Seimon Elias S. Maiquez (Mimon)**, a **Junior Software Engineer (Programme
 - **GitHub (UPLB):** [github.com/mimon-112](https://github.com/mimon-112)
 - **LinkedIn:** [Seimon Elias Maiquez](https://www.linkedin.com/in/seimon-elias-maiquez-3159602b1/)
 - **JobStreet:** [JobStreet Profile](https://ph.jobstreet.com/profiles/seimonelias-maiquez-55hrpd28kq)
+- **Hugging Face:** [huggingface.co/Fumiipo2](https://huggingface.co/Fumiipo2)
 - **Porfolio URL:** [Portfolio](https://seimon.vercel.app)

@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { FaBriefcase, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { SiHuggingface } from 'react-icons/si';
 import BrandMark from './BrandMark';
 import { useTheme } from '../context/ThemeContext';
 import { EDITORIAL_EASE } from './MotionPrimitives';
@@ -54,6 +55,12 @@ const SHEET_SOCIALS = [
     tag: undefined,
     href: 'https://ph.jobstreet.com/profiles/seimonelias-maiquez-55hrpd28kq',
     icon: FaBriefcase,
+  },
+  {
+    label: 'Hugging Face',
+    tag: undefined,
+    href: 'https://huggingface.co/Fumiipo2',
+    icon: SiHuggingface,
   },
 ];
 

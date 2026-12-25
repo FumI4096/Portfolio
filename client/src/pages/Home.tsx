@@ -1,5 +1,6 @@
 import { ArrowDownRight, FileText } from 'lucide-react';
 import { FaBriefcase, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { SiHuggingface } from 'react-icons/si';
 import HeroBackdrop from '../components/HeroBackdrop';
 import { FadeUp, MaskReveal } from '../components/MotionPrimitives';
 
@@ -32,6 +33,12 @@ const SOCIALS = [
     shortLabel: 'JobStreet',
     href: 'https://ph.jobstreet.com/profiles/seimonelias-maiquez-55hrpd28kq',
     icon: FaBriefcase,
+  },
+  {
+    label: 'Hugging Face',
+    shortLabel: 'Hugging Face',
+    href: 'https://huggingface.co/Fumiipo2',
+    icon: SiHuggingface,
   },
 ];
 
