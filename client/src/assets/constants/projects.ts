@@ -36,6 +36,7 @@ import {
   SiWebgl,
   SiPytorch,
   SiOnnx,
+  SiHuggingface,
 } from 'react-icons/si';
 import { RiTailwindCssFill } from 'react-icons/ri';
 import { AiOutlineOpenAI } from 'react-icons/ai';
@@ -110,6 +111,11 @@ export const projects: ProjectProps[] = [
         icon: FiGithub,
         label: 'GitHub',
         href: 'https://github.com/FumI4096/Ocula',
+      },
+      {
+        icon: SiHuggingface,
+        label: 'Hugging Face',
+        href: 'https://huggingface.co/Fumiipo2/ocula-eye-state-mobilenetv2',
       },
       {
         icon: FiExternalLink,
