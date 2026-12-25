@@ -86,11 +86,11 @@ export const projects: ProjectProps[] = [
     category: 'Systems',
     picture: OculaImg,
     description:
-      'Privacy-first browser ocular fatigue detector powered by MediaPipe Face Landmarker, EAR, and PERCLOS running 100% on-device.',
+      'A browser-based fatigue detector powered by MediaPipe Face Landmarker, EAR, and PERCLOS for real-time ocular fatigue monitoring and recovery prompts.',
     overview:
       'Real-time ocular fatigue monitor running entirely inside the browser via WebGL/WASM—no video frames ever leave the device. Tracks eyelid geometry, blink rhythm, and posture with a webcam-free Demo Mode.',
     highlights: [
-      '100% local in-browser tracking via Google MediaPipe Face Landmarker (478 facial landmarks) and WebGL/WASM',
+      'An in-browser tracking via Google MediaPipe Face Landmarker (478 facial landmarks) and WebGL/WASM',
       'Combines 5s personal calibration, Eye Aspect Ratio (EAR), 60s PERCLOS, blink rhythm, and head pitch into a 0–100 Fatigue Index',
       'Built-in false-positive defenses (smile gating & intentional rest detection) with gentle 20-20-20 recovery prompts',
     ],
